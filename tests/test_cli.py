@@ -50,3 +50,16 @@ def test_rover_fe_001_2_s1_help_lists_the_three_arguments(capsys):
     assert "--commands" in out
     assert "--position" in out
     assert "--grid" in out
+
+
+def test_rover_fe_001_2_s2_success_and_usage_error_exit_codes_differ(capsys):
+    # GIVEN one successful run and one run missing a required argument
+    ok = main(["--commands", "M", "--position", "0 0 N", "--grid", "5 5"])
+
+    # WHEN the second run is executed
+    with pytest.raises(SystemExit) as exc:
+        main(["--position", "0 0 N", "--grid", "5 5"])
+
+    # THEN success exits 0 and the usage error exits non-zero
+    assert ok == 0
+    assert exc.value.code != 0

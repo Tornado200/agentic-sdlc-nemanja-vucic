@@ -124,3 +124,19 @@ def test_rover_story_001_s1_canonical_sequence_produces_expected_position():
 
     # THEN the final state is (1, 3) facing N
     assert (rover.x, rover.y, rover.heading) == (1, 3, "N")
+
+
+def test_rover_story_001_s4_state_reflects_every_successful_operation():
+    # GIVEN a 5x5 grid and the rover at (1, 2) facing N
+    rover = Rover(x=1, y=2, heading="N", grid=Grid(width=5, height=5))
+    states = []
+
+    # WHEN each operation of "LMLMLMLMM" is applied one by one
+    for command in "LMLMLMLMM":
+        rover.execute(command)
+        states.append((rover.x, rover.y, rover.heading))
+
+    # THEN the state is updated after each operation and ends at (1, 3, N)
+    assert states[0] == (1, 2, "W")
+    assert states[1] == (0, 2, "W")
+    assert states[-1] == (1, 3, "N")

@@ -113,3 +113,14 @@ def test_rover_story_001_s3_movement_follows_the_current_heading():
 
     # THEN the final state is (1, 1) facing W
     assert (rover.x, rover.y, rover.heading) == (1, 1, "W")
+
+
+def test_rover_story_001_s1_canonical_sequence_produces_expected_position():
+    # GIVEN a 5x5 grid and the rover at (1, 2) facing N
+    rover = Rover(x=1, y=2, heading="N", grid=Grid(width=5, height=5))
+
+    # WHEN the sequence "LMLMLMLMM" is executed
+    rover.execute("LMLMLMLMM")
+
+    # THEN the final state is (1, 3) facing N
+    assert (rover.x, rover.y, rover.heading) == (1, 3, "N")

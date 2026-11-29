@@ -102,3 +102,14 @@ def test_rover_story_001_s2_turn_only_sequence_rotates_without_moving():
 
     # THEN the final state is (0, 0) facing N
     assert (rover.x, rover.y, rover.heading) == (0, 0, "N")
+
+
+def test_rover_story_001_s3_movement_follows_the_current_heading():
+    # GIVEN a 5x5 grid and the rover at (0, 0) facing E
+    rover = Rover(x=0, y=0, heading="E", grid=Grid(width=5, height=5))
+
+    # WHEN the sequence "MMLMLM" is executed
+    rover.execute("MMLMLM")
+
+    # THEN the final state is (1, 1) facing W
+    assert (rover.x, rover.y, rover.heading) == (1, 1, "W")

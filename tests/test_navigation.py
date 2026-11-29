@@ -91,3 +91,14 @@ def test_rover_be_001_3_s3_interior_moves_are_always_legal():
         # THEN the move is accepted and one axis changes by one unit
         assert moved is True
         assert (rover.x, rover.y) == position
+
+
+def test_rover_story_001_s2_turn_only_sequence_rotates_without_moving():
+    # GIVEN a 5x5 grid and the rover at (0, 0) facing N
+    rover = Rover(x=0, y=0, heading="N", grid=Grid(width=5, height=5))
+
+    # WHEN the sequence "RRRR" is executed
+    rover.execute("RRRR")
+
+    # THEN the final state is (0, 0) facing N
+    assert (rover.x, rover.y, rover.heading) == (0, 0, "N")

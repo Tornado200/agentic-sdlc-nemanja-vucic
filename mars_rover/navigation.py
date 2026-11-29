@@ -24,3 +24,12 @@ class Rover:
             return False
         self.x, self.y = new_x, new_y
         return True
+
+    def execute(self, commands: str) -> None:
+        for command in commands:
+            if command == "L":
+                self.turn_left()
+            elif command == "R":
+                self.turn_right()
+            elif command == "M":
+                self.move_forward()

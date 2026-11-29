@@ -23,3 +23,14 @@ def test_rover_fe_001_1_s2_output_is_a_single_line_in_exact_format(capsys):
 
     # THEN stdout is exactly one line with no extra output
     assert capsys.readouterr().out == "Final position: 1 3 N\n"
+
+
+def test_rover_fe_001_1_s3_position_with_internal_spaces_is_split(capsys):
+    # GIVEN a quoted position string with internal spaces
+    argv = ["--commands", "M", "--position", "0 0 E", "--grid", "5 5"]
+
+    # WHEN the CLI parses it
+    main(argv)
+
+    # THEN it is split into x, y and heading and the rover moves east
+    assert capsys.readouterr().out.strip() == "Final position: 1 0 E"

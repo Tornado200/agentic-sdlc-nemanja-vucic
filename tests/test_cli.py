@@ -12,3 +12,14 @@ def test_rover_fe_001_1_s1_valid_invocation_prints_final_position(capsys):
     captured = capsys.readouterr()
     assert captured.out.strip() == "Final position: 1 3 N"
     assert exit_code == 0
+
+
+def test_rover_fe_001_1_s2_output_is_a_single_line_in_exact_format(capsys):
+    # GIVEN a successful execution ending at (1, 3, N)
+    argv = ["--commands", "LMLMLMLMM", "--position", "1 2 N", "--grid", "5 5"]
+
+    # WHEN the CLI formats its result
+    main(argv)
+
+    # THEN stdout is exactly one line with no extra output
+    assert capsys.readouterr().out == "Final position: 1 3 N\n"

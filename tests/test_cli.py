@@ -1,3 +1,5 @@
+import pytest
+
 from mars_rover.cli import main
 
 
@@ -34,3 +36,17 @@ def test_rover_fe_001_1_s3_position_with_internal_spaces_is_split(capsys):
 
     # THEN it is split into x, y and heading and the rover moves east
     assert capsys.readouterr().out.strip() == "Final position: 1 0 E"
+
+
+def test_rover_fe_001_2_s1_help_lists_the_three_arguments(capsys):
+    # GIVEN the CLI is invoked with --help
+    # WHEN help is rendered
+    with pytest.raises(SystemExit) as exc:
+        main(["--help"])
+
+    # THEN the three arguments are listed and the exit code is 0
+    out = capsys.readouterr().out
+    assert exc.value.code == 0
+    assert "--commands" in out
+    assert "--position" in out
+    assert "--grid" in out

@@ -8,7 +8,7 @@ version = "0.1.0"
 requires-python = ">=3.12"
 
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = ["pytest", "sphinx>=9.1", "myst-parser>=5.2", "sphinx-rtd-theme>=3.0"]
 
 [tool.setuptools]
 packages = ["mars_rover"]

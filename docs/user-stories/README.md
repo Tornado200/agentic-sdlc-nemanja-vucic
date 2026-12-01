@@ -1,24 +1,24 @@
 # Mars Rover — User Story Inventory & Pareto Plan
 
-> Derived from the arc42 architecture in [`architecture/`](../../architecture/).
+> Derived from the arc42 architecture in [`architecture/`](../architecture/).
 > Method: Domain-Driven Design (bounded contexts → aggregates) + Pareto (80/20) prioritization.
 
 ## 1. Source of Truth
 
 | Concern | Architecture source |
 |---------|---------------------|
-| Requirements overview | [Ch. 1.1 Requirements Overview](../../architecture/01-introduction-and-goals.md) |
-| Quality goals | [Ch. 1.2 Quality Goals](../../architecture/01-introduction-and-goals.md) |
-| Scope & responsibilities | [Ch. 3.2 Scope](../../architecture/03-context-and-scope.md), [3.5 Responsibilities](../../architecture/03-context-and-scope.md) |
-| Solution strategy & data flow | [Ch. 4 Solution Strategy](../../architecture/04-solution-strategy.md) |
-| Building blocks (components) | [Ch. 5 Building Block View](../../architecture/05-building-block-view.md) |
-| Runtime scenarios | [Ch. 6 Runtime View](../../architecture/06-runtime-view.md) |
-| Deployment | [Ch. 7 Deployment View](../../architecture/07-deployment-view.md) |
-| Cross-cutting concepts | [Ch. 8 Cross-cutting Concepts](../../architecture/08-cross-cutting-concepts.md) |
-| Decisions | [Ch. 9 ADR-001, ADR-002](../../architecture/09-architecture-decisions.md) |
-| Quality requirements | [Ch. 10 Quality Requirements](../../architecture/10-quality-requirements.md) |
-| Risks / technical debt | [Ch. 11 Risks and Technical Debt](../../architecture/11-risks-and-technical-debts.md) |
-| Glossary | [Ch. 12 Glossary](../../architecture/12-glossary.md) |
+| Requirements overview | [Ch. 1.1 Requirements Overview](../architecture/01-introduction-and-goals.md) |
+| Quality goals | [Ch. 1.2 Quality Goals](../architecture/01-introduction-and-goals.md) |
+| Scope & responsibilities | [Ch. 3.2 Scope](../architecture/03-context-and-scope.md), [3.5 Responsibilities](../architecture/03-context-and-scope.md) |
+| Solution strategy & data flow | [Ch. 4 Solution Strategy](../architecture/04-solution-strategy.md) |
+| Building blocks (components) | [Ch. 5 Building Block View](../architecture/05-building-block-view.md) |
+| Runtime scenarios | [Ch. 6 Runtime View](../architecture/06-runtime-view.md) |
+| Deployment | [Ch. 7 Deployment View](../architecture/07-deployment-view.md) |
+| Cross-cutting concepts | [Ch. 8 Cross-cutting Concepts](../architecture/08-cross-cutting-concepts.md) |
+| Decisions | [Ch. 9 ADR-001, ADR-002](../architecture/09-architecture-decisions.md) |
+| Quality requirements | [Ch. 10 Quality Requirements](../architecture/10-quality-requirements.md) |
+| Risks / technical debt | [Ch. 11 Risks and Technical Debt](../architecture/11-risks-and-technical-debts.md) |
+| Glossary | [Ch. 12 Glossary](../architecture/12-glossary.md) |
 
 ## 2. Domain Decomposition (DDD)
 

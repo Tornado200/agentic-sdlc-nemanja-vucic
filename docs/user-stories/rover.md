@@ -1,7 +1,7 @@
 # ROVER — User Story Bundles (Rover Mission Control)
 
 > Domain: **Rover Mission Control** (prefix `ROVER`).
-> Source: [`architecture/`](../../architecture/). Inventory & Pareto plan: [README.md](./README.md).
+> Source: [`architecture/`](../architecture/). Inventory & Pareto plan: [README.md](./README.md).
 
 **Bundle status**
 
@@ -27,14 +27,14 @@
 
 | Trace | Link |
 |-------|------|
-| Requirements | [Ch. 1.1](../../architecture/01-introduction-and-goals.md), [Ch. 3.2.1 Core Functionality](../../architecture/03-context-and-scope.md) |
-| Responsibilities | [Ch. 3.5 Position Tracking / Command Validation](../../architecture/03-context-and-scope.md) |
-| Data flow | [Ch. 4.3.3 Data Flow](../../architecture/04-solution-strategy.md) |
-| Components | Command Interface (5.3.2.1), Command Parser (5.3.2.2), Rover Navigation (5.3.2.3), Grid Management (5.3.2.4), Mission State (5.3.2.5) — [Ch. 5.3](../../architecture/05-building-block-view.md) |
-| Interfaces | [Ch. 5.5 Interfaces and Contracts](../../architecture/05-building-block-view.md) |
-| Runtime scenario | [Ch. 6.3 Successful Command Execution](../../architecture/06-runtime-view.md) |
-| State lifecycle | [Ch. 8.4 State Management](../../architecture/08-cross-cutting-concepts.md) |
-| Decisions | [ADR-001](../../architecture/09-architecture-decisions.md), [ADR-002](../../architecture/09-architecture-decisions.md) |
+| Requirements | [Ch. 1.1](../architecture/01-introduction-and-goals.md), [Ch. 3.2.1 Core Functionality](../architecture/03-context-and-scope.md) |
+| Responsibilities | [Ch. 3.5 Position Tracking / Command Validation](../architecture/03-context-and-scope.md) |
+| Data flow | [Ch. 4.3.3 Data Flow](../architecture/04-solution-strategy.md) |
+| Components | Command Interface (5.3.2.1), Command Parser (5.3.2.2), Rover Navigation (5.3.2.3), Grid Management (5.3.2.4), Mission State (5.3.2.5) — [Ch. 5.3](../architecture/05-building-block-view.md) |
+| Interfaces | [Ch. 5.5 Interfaces and Contracts](../architecture/05-building-block-view.md) |
+| Runtime scenario | [Ch. 6.3 Successful Command Execution](../architecture/06-runtime-view.md) |
+| State lifecycle | [Ch. 8.4 State Management](../architecture/08-cross-cutting-concepts.md) |
+| Decisions | [ADR-001](../architecture/09-architecture-decisions.md), [ADR-002](../architecture/09-architecture-decisions.md) |
 
 ### Original Story
 
@@ -122,7 +122,7 @@
 **I WANT** to pass `--commands`, `--position` and `--grid` on the command line and see the final position
 **SO THAT** I can drive the rover from a terminal without any other interface.
 
-**Traceability:** [Ch. 5.3.2.1](../../architecture/05-building-block-view.md), [Ch. 5.5.1 External Interface](../../architecture/05-building-block-view.md), [Ch. 7.4.2 Execution](../../architecture/07-deployment-view.md).
+**Traceability:** [Ch. 5.3.2.1](../architecture/05-building-block-view.md), [Ch. 5.5.1 External Interface](../architecture/05-building-block-view.md), [Ch. 7.4.2 Execution](../architecture/07-deployment-view.md).
 
 ##### SCENARIO 1: Valid invocation prints the final position
 
@@ -176,7 +176,7 @@
 **I WANT** discoverable usage information and predictable exit codes
 **SO THAT** I can learn the interface and script rover runs reliably.
 
-**Traceability:** [Ch. 5.3.2.1](../../architecture/05-building-block-view.md), [ADR-002 argparse](../../architecture/09-architecture-decisions.md), [Ch. 8.2 Layered Validation](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 5.3.2.1](../architecture/05-building-block-view.md), [ADR-002 argparse](../architecture/09-architecture-decisions.md), [Ch. 8.2 Layered Validation](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: `--help` documents the three mission arguments
 
@@ -216,7 +216,7 @@
 **I WANT** to convert a valid `L`/`R`/`M` string into an ordered list of operations
 **SO THAT** Rover Navigation can execute the sequence deterministically.
 
-**Traceability:** [Ch. 5.3.2.2 Command Parser](../../architecture/05-building-block-view.md), [Ch. 5.5.2 `parse_command_string`](../../architecture/05-building-block-view.md), [Ch. 6.3 Phase 1](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 5.3.2.2 Command Parser](../architecture/05-building-block-view.md), [Ch. 5.5.2 `parse_command_string`](../architecture/05-building-block-view.md), [Ch. 6.3 Phase 1](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: Mixed valid sequence maps to operations in order
 
@@ -267,7 +267,7 @@
 **I WANT** `L` and `R` to rotate the heading by 90° without moving the rover
 **SO THAT** the rover can be re-oriented before moving.
 
-**Traceability:** [Ch. 4.4.2 Rotation logic](../../architecture/04-solution-strategy.md), [Ch. 5.3.2.3 Rover Navigation](../../architecture/05-building-block-view.md), [Ch. 6.3.4 State Transitions](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 4.4.2 Rotation logic](../architecture/04-solution-strategy.md), [Ch. 5.3.2.3 Rover Navigation](../architecture/05-building-block-view.md), [Ch. 6.3.4 State Transitions](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: Four left turns cycle back to North
 
@@ -319,7 +319,7 @@
 **I WANT** `M` to advance one grid unit in the current heading, validated against the Grid
 **SO THAT** the rover moves correctly and only into legal cells.
 
-**Traceability:** [Ch. 4.4.2 Movement calculation](../../architecture/04-solution-strategy.md), [Ch. 5.3.2.3](../../architecture/05-building-block-view.md), [Ch. 5.5.2 `can_move_to`](../../architecture/05-building-block-view.md), [Ch. 6.3 Phase 2](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 4.4.2 Movement calculation](../architecture/04-solution-strategy.md), [Ch. 5.3.2.3](../architecture/05-building-block-view.md), [Ch. 5.5.2 `can_move_to`](../architecture/05-building-block-view.md), [Ch. 6.3 Phase 2](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: Forward movement follows heading arithmetic
 
@@ -370,7 +370,7 @@
 **I WANT** to hold the current position and heading and expose it to the console
 **SO THAT** the final position can be reported and state is consistent during execution.
 
-**Traceability:** [Ch. 5.3.2.5 Mission State](../../architecture/05-building-block-view.md), [Ch. 5.5.2 `set_current_position` / `get_current_position`](../../architecture/05-building-block-view.md), [Ch. 6.8 State Management](../../architecture/06-runtime-view.md), [Ch. 8.4](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 5.3.2.5 Mission State](../architecture/05-building-block-view.md), [Ch. 5.5.2 `set_current_position` / `get_current_position`](../architecture/05-building-block-view.md), [Ch. 6.8 State Management](../architecture/06-runtime-view.md), [Ch. 8.4](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: State is initialised from the starting position
 
@@ -423,7 +423,7 @@
 **I WANT** to install the project into a Python 3.12 virtual environment and run a `mars_rover` command
 **SO THAT** the CLI is reproducible and easy to launch.
 
-**Traceability:** [Ch. 7.4 Deployment Process](../../architecture/07-deployment-view.md), [Ch. 4.2.3 Build and Packaging](../../architecture/04-solution-strategy.md), [Ch. 2.1 Python 3.12 / Minimal Dependencies](../../architecture/02-constraints.md), [ADR-002](../../architecture/09-architecture-decisions.md).
+**Traceability:** [Ch. 7.4 Deployment Process](../architecture/07-deployment-view.md), [Ch. 4.2.3 Build and Packaging](../architecture/04-solution-strategy.md), [Ch. 2.1 Python 3.12 / Minimal Dependencies](../architecture/02-constraints.md), [ADR-002](../architecture/09-architecture-decisions.md).
 
 ##### SCENARIO 1: Editable install exposes the console command
 
@@ -475,7 +475,7 @@
 **I WANT** mission state held purely in memory and discarded on exit
 **SO THAT** the architecture honours the in-memory-state constraint (ADR-001).
 
-**Traceability:** [ADR-001 In-Memory State](../../architecture/09-architecture-decisions.md), [Ch. 2.1 In-Memory State](../../architecture/02-constraints.md), [Ch. 5.6.3 State Lifecycle](../../architecture/05-building-block-view.md), [Ch. 6.9.3 Resource Management](../../architecture/06-runtime-view.md).
+**Traceability:** [ADR-001 In-Memory State](../architecture/09-architecture-decisions.md), [Ch. 2.1 In-Memory State](../architecture/02-constraints.md), [Ch. 5.6.3 State Lifecycle](../architecture/05-building-block-view.md), [Ch. 6.9.3 Resource Management](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: A run writes no files to disk
 
@@ -528,7 +528,7 @@
 **I WANT** optional debug output for command execution while keeping default output clean
 **SO THAT** I can diagnose rover behaviour without polluting operator-facing results.
 
-**Traceability:** [Ch. 8.5 Logging and Observability](../../architecture/08-cross-cutting-concepts.md), [Ch. 4.5.3 Basic logging](../../architecture/04-solution-strategy.md), [Ch. 2.4 Zero Infrastructure](../../architecture/02-constraints.md).
+**Traceability:** [Ch. 8.5 Logging and Observability](../architecture/08-cross-cutting-concepts.md), [Ch. 4.5.3 Basic logging](../architecture/04-solution-strategy.md), [Ch. 2.4 Zero Infrastructure](../architecture/02-constraints.md).
 
 > Telemetry events are covered separately in ROVER-INFRA-001.4; this story only covers optional console logging.
 
@@ -580,7 +580,7 @@
 **I WANT** in-process telemetry events for position updates and mission outcomes
 **SO THAT** external monitoring can follow the rover's progress.
 
-**Traceability:** [Ch. 3.4.4 Ground Control & Telemetry](../../architecture/03-context-and-scope.md), [Ch. 8.5 Logging and Observability](../../architecture/08-cross-cutting-concepts.md), [Ch. 2.4 Zero Infrastructure](../../architecture/02-constraints.md).
+**Traceability:** [Ch. 3.4.4 Ground Control & Telemetry](../architecture/03-context-and-scope.md), [Ch. 8.5 Logging and Observability](../architecture/08-cross-cutting-concepts.md), [Ch. 2.4 Zero Infrastructure](../architecture/02-constraints.md).
 
 > Adapted to the architecture: there is no message broker. Events are in-process notifications written to the console (no external services).
 
@@ -637,14 +637,14 @@
 
 | Trace | Link |
 |-------|------|
-| Core functionality | [Ch. 3.2.1 Command Parsing](../../architecture/03-context-and-scope.md), [Ch. 3.5 Command Validation (High)](../../architecture/03-context-and-scope.md) |
-| Validation points | [Ch. 4.5.1 Validation Points](../../architecture/04-solution-strategy.md), [Ch. 4.5.2 Error Types](../../architecture/04-solution-strategy.md) |
-| Component | [Ch. 5.3.2.2 Command Parser](../../architecture/05-building-block-view.md), [Ch. 5.5.2 `parse_command_string`](../../architecture/05-building-block-view.md) |
-| Runtime scenario | [Ch. 6.4 Invalid Command Handling](../../architecture/06-runtime-view.md) |
-| Error taxonomy | [Ch. 6.7.1 Error Hierarchy](../../architecture/06-runtime-view.md), [Ch. 8.1 Error Handling](../../architecture/08-cross-cutting-concepts.md) |
-| Layered validation | [Ch. 8.2 Validation](../../architecture/08-cross-cutting-concepts.md) |
-| Quality requirement | [Ch. 10 Reliability (`LMXRM` reported <10ms, no corruption)](../../architecture/10-quality-requirements.md) |
-| Decisions | [ADR-002 argparse](../../architecture/09-architecture-decisions.md) |
+| Core functionality | [Ch. 3.2.1 Command Parsing](../architecture/03-context-and-scope.md), [Ch. 3.5 Command Validation (High)](../architecture/03-context-and-scope.md) |
+| Validation points | [Ch. 4.5.1 Validation Points](../architecture/04-solution-strategy.md), [Ch. 4.5.2 Error Types](../architecture/04-solution-strategy.md) |
+| Component | [Ch. 5.3.2.2 Command Parser](../architecture/05-building-block-view.md), [Ch. 5.5.2 `parse_command_string`](../architecture/05-building-block-view.md) |
+| Runtime scenario | [Ch. 6.4 Invalid Command Handling](../architecture/06-runtime-view.md) |
+| Error taxonomy | [Ch. 6.7.1 Error Hierarchy](../architecture/06-runtime-view.md), [Ch. 8.1 Error Handling](../architecture/08-cross-cutting-concepts.md) |
+| Layered validation | [Ch. 8.2 Validation](../architecture/08-cross-cutting-concepts.md) |
+| Quality requirement | [Ch. 10 Reliability (`LMXRM` reported <10ms, no corruption)](../architecture/10-quality-requirements.md) |
+| Decisions | [ADR-002 argparse](../architecture/09-architecture-decisions.md) |
 
 ### Original Story
 
@@ -728,7 +728,7 @@
 **I WANT** a concise, specific error message on stderr when my command sequence is invalid
 **SO THAT** I can see exactly what to fix and never mistake a failure for a successful run.
 
-**Traceability:** [Ch. 5.3.2.1](../../architecture/05-building-block-view.md), [Ch. 6.4.2 Sequence Diagram](../../architecture/06-runtime-view.md), [Ch. 6.7.3 User Experience](../../architecture/06-runtime-view.md), [Ch. 8.1](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 5.3.2.1](../architecture/05-building-block-view.md), [Ch. 6.4.2 Sequence Diagram](../architecture/06-runtime-view.md), [Ch. 6.7.3 User Experience](../architecture/06-runtime-view.md), [Ch. 8.1](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: Invalid sequence prints an error and no final position
 
@@ -782,7 +782,7 @@
 **I WANT** malformed command-line usage and invalid domain input to be reported distinctly
 **SO THAT** I can tell whether I mistyped the invocation or supplied a bad command sequence.
 
-**Traceability:** [ADR-002 argparse](../../architecture/09-architecture-decisions.md), [Ch. 8.2 Layered Validation](../../architecture/08-cross-cutting-concepts.md), [Ch. 6.7.2 Error Propagation](../../architecture/06-runtime-view.md).
+**Traceability:** [ADR-002 argparse](../architecture/09-architecture-decisions.md), [Ch. 8.2 Layered Validation](../architecture/08-cross-cutting-concepts.md), [Ch. 6.7.2 Error Propagation](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: Missing required argument is a usage error
 
@@ -836,7 +836,7 @@
 **I WANT** to accept only uppercase `L`, `R`, `M` and reject everything else
 **SO THAT** only well-formed operations reach navigation.
 
-**Traceability:** [Ch. 5.3.2.2](../../architecture/05-building-block-view.md), [Ch. 6.4.3 Validation Rules](../../architecture/06-runtime-view.md), [Ch. 8.2 Parser-layer validation](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 5.3.2.2](../architecture/05-building-block-view.md), [Ch. 6.4.3 Validation Rules](../architecture/06-runtime-view.md), [Ch. 8.2 Parser-layer validation](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: Only allowed characters pass
 
@@ -899,7 +899,7 @@
 **I WANT** to raise a typed, descriptive error at the first invalid character
 **SO THAT** the CLI can report it and navigation never starts on bad input.
 
-**Traceability:** [Ch. 6.4.2 Raise `ValidationError`](../../architecture/06-runtime-view.md), [Ch. 6.7.1 Error Hierarchy](../../architecture/06-runtime-view.md), [Ch. 5.5.2 `parse_command_string`](../../architecture/05-building-block-view.md).
+**Traceability:** [Ch. 6.4.2 Raise `ValidationError`](../architecture/06-runtime-view.md), [Ch. 6.7.1 Error Hierarchy](../architecture/06-runtime-view.md), [Ch. 5.5.2 `parse_command_string`](../architecture/05-building-block-view.md).
 
 ##### SCENARIO 1: Invalid input raises `InvalidCommandError`
 
@@ -952,7 +952,7 @@
 **I WANT** empty or blank sequences to fail validation
 **SO THAT** a no-operation invocation is explicitly reported rather than silently accepted.
 
-**Traceability:** [Ch. 6.4.3 Error Types — Empty Sequence / Whitespace](../../architecture/06-runtime-view.md), [Ch. 4.6.3 Edge Cases](../../architecture/04-solution-strategy.md).
+**Traceability:** [Ch. 6.4.3 Error Types — Empty Sequence / Whitespace](../architecture/06-runtime-view.md), [Ch. 4.6.3 Edge Cases](../architecture/04-solution-strategy.md).
 
 ##### SCENARIO 1: Zero-length sequence is rejected
 
@@ -990,7 +990,7 @@
 **I WANT** failed validation to leave the rover state untouched
 **SO THAT** a corrected re-run starts from the intended initial position.
 
-**Traceability:** [Ch. 6.4.3 No State Mutation](../../architecture/06-runtime-view.md), [Ch. 6.8.2 State Consistency Guarantees](../../architecture/06-runtime-view.md), [Ch. 8.4](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 6.4.3 No State Mutation](../architecture/06-runtime-view.md), [Ch. 6.8.2 State Consistency Guarantees](../architecture/06-runtime-view.md), [Ch. 8.4](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: State remains at the initial position after a failure
 
@@ -1030,7 +1030,7 @@
 **I WANT** one error-hierarchy module and a documented exit-code mapping
 **SO THAT** every layer reports failures consistently and scripts can react reliably.
 
-**Traceability:** [Ch. 6.7.1 Error Hierarchy](../../architecture/06-runtime-view.md), [Ch. 8.1 Error Handling](../../architecture/08-cross-cutting-concepts.md), [ADR-002](../../architecture/09-architecture-decisions.md).
+**Traceability:** [Ch. 6.7.1 Error Hierarchy](../architecture/06-runtime-view.md), [Ch. 8.1 Error Handling](../architecture/08-cross-cutting-concepts.md), [ADR-002](../architecture/09-architecture-decisions.md).
 
 ##### SCENARIO 1: The full error hierarchy is importable
 
@@ -1083,7 +1083,7 @@
 **I WANT** validation failures to be logged to stderr, with optional verbose detail
 **SO THAT** I can debug bad inputs without changing the operator-facing result.
 
-**Traceability:** [Ch. 8.5 Logging and Observability](../../architecture/08-cross-cutting-concepts.md), [Ch. 4.5.3 Basic logging](../../architecture/04-solution-strategy.md).
+**Traceability:** [Ch. 8.5 Logging and Observability](../architecture/08-cross-cutting-concepts.md), [Ch. 4.5.3 Basic logging](../architecture/04-solution-strategy.md).
 
 > **Events/notifications are not applicable** to this story; no telemetry or event bus is in scope
 > (Ch. 4.8.2 / Ch. 8.5).
@@ -1137,7 +1137,7 @@
 **I WANT** failed validation to leave no persisted artifacts
 **SO THAT** mission state remains purely in-memory and consistent (ADR-001).
 
-**Traceability:** [ADR-001 In-Memory State](../../architecture/09-architecture-decisions.md), [Ch. 2.1 In-Memory State](../../architecture/02-constraints.md), [Ch. 5.6.3 State Lifecycle](../../architecture/05-building-block-view.md), [Ch. 6.9.3 Resource Management](../../architecture/06-runtime-view.md).
+**Traceability:** [ADR-001 In-Memory State](../architecture/09-architecture-decisions.md), [Ch. 2.1 In-Memory State](../architecture/02-constraints.md), [Ch. 5.6.3 State Lifecycle](../architecture/05-building-block-view.md), [Ch. 6.9.3 Resource Management](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: A validation failure writes no files
 
@@ -1191,13 +1191,13 @@
 
 | Trace | Link |
 |-------|------|
-| Responsibilities | [Ch. 3.5 Boundary Enforcement (High) / Obstacle Detection (Medium)](../../architecture/03-context-and-scope.md) |
-| Validation points | [Ch. 4.5.1 Movement Validation / Obstacle Detection](../../architecture/04-solution-strategy.md), [Ch. 4.5.2 Error Types](../../architecture/04-solution-strategy.md) |
-| Component | [Ch. 5.3.2.4 Grid Management](../../architecture/05-building-block-view.md), [Ch. 5.5.2 `can_move_to`](../../architecture/05-building-block-view.md) |
-| Runtime scenarios | [Ch. 6.5 Obstacle Violation](../../architecture/06-runtime-view.md), [Ch. 6.6 Boundary Violation](../../architecture/06-runtime-view.md) |
-| Error taxonomy | [Ch. 6.7.1 `BoundaryError` / `ObstacleError`](../../architecture/06-runtime-view.md) |
-| State consistency | [Ch. 6.5.3 Partial Execution](../../architecture/06-runtime-view.md), [Ch. 6.8.2](../../architecture/06-runtime-view.md) |
-| Constraint / debt | [Ch. 11.2 Hardcoded obstacle configuration](../../architecture/11-risks-and-technical-debts.md), [ADR-001](../../architecture/09-architecture-decisions.md) |
+| Responsibilities | [Ch. 3.5 Boundary Enforcement (High) / Obstacle Detection (Medium)](../architecture/03-context-and-scope.md) |
+| Validation points | [Ch. 4.5.1 Movement Validation / Obstacle Detection](../architecture/04-solution-strategy.md), [Ch. 4.5.2 Error Types](../architecture/04-solution-strategy.md) |
+| Component | [Ch. 5.3.2.4 Grid Management](../architecture/05-building-block-view.md), [Ch. 5.5.2 `can_move_to`](../architecture/05-building-block-view.md) |
+| Runtime scenarios | [Ch. 6.5 Obstacle Violation](../architecture/06-runtime-view.md), [Ch. 6.6 Boundary Violation](../architecture/06-runtime-view.md) |
+| Error taxonomy | [Ch. 6.7.1 `BoundaryError` / `ObstacleError`](../architecture/06-runtime-view.md) |
+| State consistency | [Ch. 6.5.3 Partial Execution](../architecture/06-runtime-view.md), [Ch. 6.8.2](../architecture/06-runtime-view.md) |
+| Constraint / debt | [Ch. 11.2 Hardcoded obstacle configuration](../architecture/11-risks-and-technical-debts.md), [ADR-001](../architecture/09-architecture-decisions.md) |
 
 ### Original Story
 
@@ -1287,7 +1287,7 @@
 **I WANT** blocked-movement errors to state the cause and the rover's last safe position
 **SO THAT** I can decide whether to adjust the commands or the mission configuration.
 
-**Traceability:** [Ch. 5.3.2.1](../../architecture/05-building-block-view.md), [Ch. 6.5.2](../../architecture/06-runtime-view.md), [Ch. 6.6.2](../../architecture/06-runtime-view.md), [Ch. 6.7.3 User Experience](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 5.3.2.1](../architecture/05-building-block-view.md), [Ch. 6.5.2](../architecture/06-runtime-view.md), [Ch. 6.6.2](../architecture/06-runtime-view.md), [Ch. 6.7.3 User Experience](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: Obstacle error includes the obstacle cell and current position
 
@@ -1341,7 +1341,7 @@
 **I WANT** blocked runs to exit non-zero and omit the success line
 **SO THAT** scripts and I can reliably distinguish a complete mission from a halted one.
 
-**Traceability:** [Ch. 6.5.2](../../architecture/06-runtime-view.md), [Ch. 6.7.2 Error Propagation](../../architecture/06-runtime-view.md), [Ch. 8.1](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 6.5.2](../architecture/06-runtime-view.md), [Ch. 6.7.2 Error Propagation](../architecture/06-runtime-view.md), [Ch. 8.1](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: Blocked run prints no success line
 
@@ -1382,7 +1382,7 @@
 **I WANT** to accept only coordinates with `0 ≤ x < width` and `0 ≤ y < height`
 **SO THAT** the rover can never leave the grid.
 
-**Traceability:** [Ch. 5.3.2.4](../../architecture/05-building-block-view.md), [Ch. 6.6.3 Grid Coordinate System / Exclusive Upper Bound](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 5.3.2.4](../architecture/05-building-block-view.md), [Ch. 6.6.3 Grid Coordinate System / Exclusive Upper Bound](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: Negative coordinates are rejected
 
@@ -1433,7 +1433,7 @@
 **I WANT** to reject moves into any configured obstacle cell
 **SO THAT** the rover never occupies a blocked coordinate.
 
-**Traceability:** [Ch. 5.3.2.4](../../architecture/05-building-block-view.md), [Ch. 6.5.4 Obstacle Detection Rules](../../architecture/06-runtime-view.md), [Ch. 6.5.2](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 5.3.2.4](../architecture/05-building-block-view.md), [Ch. 6.5.4 Obstacle Detection Rules](../architecture/06-runtime-view.md), [Ch. 6.5.2](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: A configured obstacle blocks the move
 
@@ -1484,7 +1484,7 @@
 **I WANT** boundary checks to run before obstacle checks
 **SO THAT** off-grid moves are classified consistently as `BoundaryError`.
 
-**Traceability:** [Ch. 6.6.3 Validation Order](../../architecture/06-runtime-view.md), [Ch. 6.6.4 Boundary vs Obstacle Errors](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 6.6.3 Validation Order](../architecture/06-runtime-view.md), [Ch. 6.6.4 Boundary vs Obstacle Errors](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: Off-grid and obstacle overlap yields a boundary result
 
@@ -1522,7 +1522,7 @@
 **I WANT** a blocked operation to stop the sequence without mutating state
 **SO THAT** the final state equals the last successful operation.
 
-**Traceability:** [Ch. 6.5.3 State Consistency in Partial Execution](../../architecture/06-runtime-view.md), [Ch. 6.8.2](../../architecture/06-runtime-view.md), [Ch. 5.3.2.3](../../architecture/05-building-block-view.md).
+**Traceability:** [Ch. 6.5.3 State Consistency in Partial Execution](../architecture/06-runtime-view.md), [Ch. 6.8.2](../architecture/06-runtime-view.md), [Ch. 5.3.2.3](../architecture/05-building-block-view.md).
 
 ##### SCENARIO 1: Successful operations before the block persist
 
@@ -1591,7 +1591,7 @@
 **I WANT** grid dimensions and obstacle coordinates owned by a single in-memory configuration
 **SO THAT** spatial rules have one source of truth and introduce no new dependencies.
 
-**Traceability:** [Ch. 5.3.2.4](../../architecture/05-building-block-view.md), [Ch. 5.4.2 No Grid-State Dependency](../../architecture/05-building-block-view.md), [Ch. 11.2 Hardcoded obstacle configuration](../../architecture/11-risks-and-technical-debts.md), [Ch. 2.1 Minimal Dependencies](../../architecture/02-constraints.md).
+**Traceability:** [Ch. 5.3.2.4](../architecture/05-building-block-view.md), [Ch. 5.4.2 No Grid-State Dependency](../architecture/05-building-block-view.md), [Ch. 11.2 Hardcoded obstacle configuration](../architecture/11-risks-and-technical-debts.md), [Ch. 2.1 Minimal Dependencies](../architecture/02-constraints.md).
 
 ##### SCENARIO 1: Default configuration is in-memory only
 
@@ -1643,7 +1643,7 @@
 **I WANT** blocked movements logged with their classification (boundary vs obstacle)
 **SO THAT** I can diagnose halts without confusing the two error classes.
 
-**Traceability:** [Ch. 8.5 Logging and Observability](../../architecture/08-cross-cutting-concepts.md), [Ch. 6.6.4 Error Distinction](../../architecture/06-runtime-view.md), [Ch. 4.5.3](../../architecture/04-solution-strategy.md).
+**Traceability:** [Ch. 8.5 Logging and Observability](../architecture/08-cross-cutting-concepts.md), [Ch. 6.6.4 Error Distinction](../architecture/06-runtime-view.md), [Ch. 4.5.3](../architecture/04-solution-strategy.md).
 
 > **Events/notifications are not applicable** to this story; no telemetry stream is in scope
 > (Ch. 4.8.2 / Ch. 8.5).
@@ -1697,7 +1697,7 @@
 **I WANT** blocked runs to leave no persisted state or partial files
 **SO THAT** the in-memory-state constraint holds even on failure paths (ADR-001).
 
-**Traceability:** [ADR-001 In-Memory State](../../architecture/09-architecture-decisions.md), [Ch. 2.1](../../architecture/02-constraints.md), [Ch. 5.6.3 State Lifecycle](../../architecture/05-building-block-view.md), [Ch. 6.9.3 Resource Management](../../architecture/06-runtime-view.md).
+**Traceability:** [ADR-001 In-Memory State](../architecture/09-architecture-decisions.md), [Ch. 2.1](../architecture/02-constraints.md), [Ch. 5.6.3 State Lifecycle](../architecture/05-building-block-view.md), [Ch. 6.9.3 Resource Management](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: A blocked run writes no files
 
@@ -1751,13 +1751,13 @@
 
 | Trace | Link |
 |-------|------|
-| Scope | [Ch. 3.2.1 Grid Management / Status Reporting](../../architecture/03-context-and-scope.md), [Ch. 3.2.2 CLI Interface](../../architecture/03-context-and-scope.md) |
-| Validation points | [Ch. 4.5.1 Initial Position / Movement Validation](../../architecture/04-solution-strategy.md), [Ch. 4.5.2 Error Types](../../architecture/04-solution-strategy.md) |
-| Components | [Ch. 5.3.2.1 Command Interface](../../architecture/05-building-block-view.md), [Ch. 5.3.2.4 Grid Management](../../architecture/05-building-block-view.md) |
-| Interfaces | [Ch. 5.5.1 External CLI Interface (`--commands`, `--position`, `--grid`)](../../architecture/05-building-block-view.md) |
-| Error taxonomy | [Ch. 6.7.1 `InvalidPositionError`, `InvalidGridError`](../../architecture/06-runtime-view.md) |
-| Layered validation | [Ch. 8.2 CLI layer](../../architecture/08-cross-cutting-concepts.md) |
-| Deployment | [Ch. 7.4.2 Execution](../../architecture/07-deployment-view.md), [ADR-002 argparse](../../architecture/09-architecture-decisions.md) |
+| Scope | [Ch. 3.2.1 Grid Management / Status Reporting](../architecture/03-context-and-scope.md), [Ch. 3.2.2 CLI Interface](../architecture/03-context-and-scope.md) |
+| Validation points | [Ch. 4.5.1 Initial Position / Movement Validation](../architecture/04-solution-strategy.md), [Ch. 4.5.2 Error Types](../architecture/04-solution-strategy.md) |
+| Components | [Ch. 5.3.2.1 Command Interface](../architecture/05-building-block-view.md), [Ch. 5.3.2.4 Grid Management](../architecture/05-building-block-view.md) |
+| Interfaces | [Ch. 5.5.1 External CLI Interface (`--commands`, `--position`, `--grid`)](../architecture/05-building-block-view.md) |
+| Error taxonomy | [Ch. 6.7.1 `InvalidPositionError`, `InvalidGridError`](../architecture/06-runtime-view.md) |
+| Layered validation | [Ch. 8.2 CLI layer](../architecture/08-cross-cutting-concepts.md) |
+| Deployment | [Ch. 7.4.2 Execution](../architecture/07-deployment-view.md), [ADR-002 argparse](../architecture/09-architecture-decisions.md) |
 
 ### Original Story
 
@@ -1858,7 +1858,7 @@
 **I WANT** `--grid` and `--position` to be parsed into structured values with format errors caught early
 **SO THAT** I get immediate feedback on malformed input before any domain logic runs.
 
-**Traceability:** [Ch. 5.3.2.1](../../architecture/05-building-block-view.md), [Ch. 5.5.1](../../architecture/05-building-block-view.md), [Ch. 8.2 CLI layer validation](../../architecture/08-cross-cutting-concepts.md), [ADR-002](../../architecture/09-architecture-decisions.md).
+**Traceability:** [Ch. 5.3.2.1](../architecture/05-building-block-view.md), [Ch. 5.5.1](../architecture/05-building-block-view.md), [Ch. 8.2 CLI layer validation](../architecture/08-cross-cutting-concepts.md), [ADR-002](../architecture/09-architecture-decisions.md).
 
 ##### SCENARIO 1: Well-formed arguments are parsed
 
@@ -1924,7 +1924,7 @@
 **I WANT** format problems and semantic configuration problems to be reported differently
 **SO THAT** I know whether I mistyped the arguments or chose an impossible configuration.
 
-**Traceability:** [Ch. 8.2 Layered Validation](../../architecture/08-cross-cutting-concepts.md), [Ch. 6.7.2 Error Propagation](../../architecture/06-runtime-view.md), [Ch. 6.7.3](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 8.2 Layered Validation](../architecture/08-cross-cutting-concepts.md), [Ch. 6.7.2 Error Propagation](../architecture/06-runtime-view.md), [Ch. 6.7.3](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: Semantic configuration errors exit with the domain code
 
@@ -1979,7 +1979,7 @@
 **I WANT** `"x y H"` to become a validated position and heading
 **SO THAT** navigation receives a well-typed initial state.
 
-**Traceability:** [Ch. 5.6.2 Key Data Structures](../../architecture/05-building-block-view.md), [Ch. 4.4.2 Heading orientation](../../architecture/04-solution-strategy.md), [Ch. 6.7.1](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 5.6.2 Key Data Structures](../architecture/05-building-block-view.md), [Ch. 4.4.2 Heading orientation](../architecture/04-solution-strategy.md), [Ch. 6.7.1](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: A valid position parses correctly
 
@@ -2041,7 +2041,7 @@
 **I WANT** width and height to be positive integers
 **SO THAT** the grid is always well-defined.
 
-**Traceability:** [Ch. 5.3.2.4 Grid Management](../../architecture/05-building-block-view.md), [Ch. 6.6.3 Grid Coordinate System](../../architecture/06-runtime-view.md), [Ch. 6.7.1 `InvalidGridError`](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 5.3.2.4 Grid Management](../architecture/05-building-block-view.md), [Ch. 6.6.3 Grid Coordinate System](../architecture/06-runtime-view.md), [Ch. 6.7.1 `InvalidGridError`](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: Positive dimensions are accepted
 
@@ -2091,7 +2091,7 @@
 **I WANT** to reject start positions outside `0 ≤ x < width`, `0 ≤ y < height`
 **SO THAT** the rover never begins in an illegal cell.
 
-**Traceability:** [Ch. 4.5.1 Initial Position Validation](../../architecture/04-solution-strategy.md), [Ch. 6.6.3 Exclusive Upper Bound](../../architecture/06-runtime-view.md), [Ch. 6.7.1 `InvalidPositionError`](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 4.5.1 Initial Position Validation](../architecture/04-solution-strategy.md), [Ch. 6.6.3 Exclusive Upper Bound](../architecture/06-runtime-view.md), [Ch. 6.7.1 `InvalidPositionError`](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: An in-bounds start is accepted
 
@@ -2142,7 +2142,7 @@
 **SO THAT** the rover can never be placed on a blocked cell.
 *(Derived from the Grid obstacle invariant, Ch. 5.3.2.4 and Ch. 6.5.4.)*
 
-**Traceability:** [Ch. 5.3.2.4](../../architecture/05-building-block-view.md), [Ch. 6.5.4 Obstacle Detection Rules](../../architecture/06-runtime-view.md), [Ch. 6.7.1 `InvalidPositionError`](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 5.3.2.4](../architecture/05-building-block-view.md), [Ch. 6.5.4 Obstacle Detection Rules](../architecture/06-runtime-view.md), [Ch. 6.7.1 `InvalidPositionError`](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: A start on an obstacle is rejected
 
@@ -2179,7 +2179,7 @@
 **I WANT** all configuration validation to complete before parsing or executing commands
 **SO THAT** an invalid configuration cannot cause partial execution or state changes.
 
-**Traceability:** [Ch. 4.5.1 Validation Points](../../architecture/04-solution-strategy.md), [Ch. 6.8.2 Validation Before Mutation](../../architecture/06-runtime-view.md), [Ch. 8.2 Layered Validation](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 4.5.1 Validation Points](../architecture/04-solution-strategy.md), [Ch. 6.8.2 Validation Before Mutation](../architecture/06-runtime-view.md), [Ch. 8.2 Layered Validation](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: Invalid configuration aborts before parsing
 
@@ -2233,7 +2233,7 @@
 **I WANT** `--grid` and `--position` conversion to live in reusable, stdlib-only helpers with a documented exit-code mapping
 **SO THAT** configuration rules have one source of truth and consistent failure semantics.
 
-**Traceability:** [Ch. 5.3.2.1](../../architecture/05-building-block-view.md), [ADR-002 argparse / standard library](../../architecture/09-architecture-decisions.md), [Ch. 6.7.1](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 5.3.2.1](../architecture/05-building-block-view.md), [ADR-002 argparse / standard library](../architecture/09-architecture-decisions.md), [Ch. 6.7.1](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: Converters are stdlib-only and reusable
 
@@ -2285,7 +2285,7 @@
 **I WANT** configuration failures logged to stderr with optional raw-value detail
 **SO THAT** I can debug bad `--grid`/`--position` inputs without changing the operator output.
 
-**Traceability:** [Ch. 8.5 Logging and Observability](../../architecture/08-cross-cutting-concepts.md), [Ch. 4.5.3 Basic logging](../../architecture/04-solution-strategy.md).
+**Traceability:** [Ch. 8.5 Logging and Observability](../architecture/08-cross-cutting-concepts.md), [Ch. 4.5.3 Basic logging](../architecture/04-solution-strategy.md).
 
 > **Events/notifications are not applicable** to this story; no telemetry stream is in scope
 > (Ch. 4.8.2 / Ch. 8.5).
@@ -2338,7 +2338,7 @@
 **I WANT** rejected configurations to avoid initialising or persisting mission state
 **SO THAT** the in-memory-state discipline holds on the configuration path (ADR-001).
 
-**Traceability:** [ADR-001 In-Memory State](../../architecture/09-architecture-decisions.md), [Ch. 2.1](../../architecture/02-constraints.md), [Ch. 5.6.3 State Lifecycle](../../architecture/05-building-block-view.md).
+**Traceability:** [ADR-001 In-Memory State](../architecture/09-architecture-decisions.md), [Ch. 2.1](../architecture/02-constraints.md), [Ch. 5.6.3 State Lifecycle](../architecture/05-building-block-view.md).
 
 ##### SCENARIO 1: No files are written
 
@@ -2391,12 +2391,12 @@
 
 | Trace | Link |
 |-------|------|
-| CLI interface | [Ch. 3.2.2 External Interfaces](../../architecture/03-context-and-scope.md), [Ch. 2.3 Interface Constraints](../../architecture/02-constraints.md) |
-| Component | [Ch. 5.3.2.1 Command Interface (`argparse`)](../../architecture/05-building-block-view.md) |
-| External interface | [Ch. 5.5.1 External Interface](../../architecture/05-building-block-view.md) |
-| Deployment | [Ch. 7.4.1 Setup — verify with `mars_rover --help`](../../architecture/07-deployment-view.md), [Ch. 7.4.2 Execution](../../architecture/07-deployment-view.md) |
-| Layered validation | [Ch. 8.2 CLI layer](../../architecture/08-cross-cutting-concepts.md) |
-| Decision | [ADR-002 CLI with argparse](../../architecture/09-architecture-decisions.md) |
+| CLI interface | [Ch. 3.2.2 External Interfaces](../architecture/03-context-and-scope.md), [Ch. 2.3 Interface Constraints](../architecture/02-constraints.md) |
+| Component | [Ch. 5.3.2.1 Command Interface (`argparse`)](../architecture/05-building-block-view.md) |
+| External interface | [Ch. 5.5.1 External Interface](../architecture/05-building-block-view.md) |
+| Deployment | [Ch. 7.4.1 Setup — verify with `mars_rover --help`](../architecture/07-deployment-view.md), [Ch. 7.4.2 Execution](../architecture/07-deployment-view.md) |
+| Layered validation | [Ch. 8.2 CLI layer](../architecture/08-cross-cutting-concepts.md) |
+| Decision | [ADR-002 CLI with argparse](../architecture/09-architecture-decisions.md) |
 
 ### Original Story
 
@@ -2480,7 +2480,7 @@
 **I WANT** `--help`/`-h` to show usage, argument descriptions and an example
 **SO THAT** I can use the CLI without external documentation.
 
-**Traceability:** [Ch. 5.3.2.1](../../architecture/05-building-block-view.md), [Ch. 7.4.1](../../architecture/07-deployment-view.md), [ADR-002](../../architecture/09-architecture-decisions.md).
+**Traceability:** [Ch. 5.3.2.1](../architecture/05-building-block-view.md), [Ch. 7.4.1](../architecture/07-deployment-view.md), [ADR-002](../architecture/09-architecture-decisions.md).
 
 ##### SCENARIO 1: `--help` documents the three arguments
 
@@ -2532,7 +2532,7 @@
 **I WANT** usage errors on stderr that explain what is wrong and how to see help
 **SO THAT** I can fix the invocation quickly.
 
-**Traceability:** [Ch. 5.3.2.1](../../architecture/05-building-block-view.md), [Ch. 8.2 CLI layer validation](../../architecture/08-cross-cutting-concepts.md), [ADR-002](../../architecture/09-architecture-decisions.md).
+**Traceability:** [Ch. 5.3.2.1](../architecture/05-building-block-view.md), [Ch. 8.2 CLI layer validation](../architecture/08-cross-cutting-concepts.md), [ADR-002](../architecture/09-architecture-decisions.md).
 
 ##### SCENARIO 1: Missing required argument names the argument
 
@@ -2588,7 +2588,7 @@
 **I WANT** a single definition of the CLI arguments (names, required-ness, formats)
 **SO THAT** help rendering and argument parsing never drift apart.
 
-**Traceability:** [Ch. 5.3.2.1](../../architecture/05-building-block-view.md), [Ch. 5.5.1](../../architecture/05-building-block-view.md), [ADR-002](../../architecture/09-architecture-decisions.md).
+**Traceability:** [Ch. 5.3.2.1](../architecture/05-building-block-view.md), [Ch. 5.5.1](../architecture/05-building-block-view.md), [ADR-002](../architecture/09-architecture-decisions.md).
 
 ##### SCENARIO 1: The schema declares all three arguments as required
 
@@ -2639,7 +2639,7 @@
 **I WANT** a valid invocation to dispatch to the domain and an invalid one to stop at the CLI
 **SO THAT** the domain only ever receives well-formed mission requests.
 
-**Traceability:** [Ch. 5.3.2.1](../../architecture/05-building-block-view.md), [Ch. 5.4.1 Interaction Flow](../../architecture/05-building-block-view.md), [Ch. 8.2](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 5.3.2.1](../architecture/05-building-block-view.md), [Ch. 5.4.1 Interaction Flow](../architecture/05-building-block-view.md), [Ch. 8.2](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: All three arguments present dispatches to the parser
 
@@ -2707,7 +2707,7 @@
 **I WANT** `mars_rover --help` to work right after installation
 **SO THAT** I can verify the environment per the deployment guide.
 
-**Traceability:** [Ch. 7.4.1 Setup / verify installation](../../architecture/07-deployment-view.md), [Ch. 7.4.2 Execution](../../architecture/07-deployment-view.md), [ADR-002](../../architecture/09-architecture-decisions.md).
+**Traceability:** [Ch. 7.4.1 Setup / verify installation](../architecture/07-deployment-view.md), [Ch. 7.4.2 Execution](../architecture/07-deployment-view.md), [ADR-002](../architecture/09-architecture-decisions.md).
 
 ##### SCENARIO 1: Console script shows help after install
 
@@ -2758,7 +2758,7 @@
 **I WANT** a documented, stable mapping from outcome to exit code
 **SO THAT** operators and scripts can branch on results deterministically.
 
-**Traceability:** [Ch. 5.3.2.1](../../architecture/05-building-block-view.md), [Ch. 6.7.2 Error Propagation](../../architecture/06-runtime-view.md), [ADR-002](../../architecture/09-architecture-decisions.md).
+**Traceability:** [Ch. 5.3.2.1](../architecture/05-building-block-view.md), [Ch. 6.7.2 Error Propagation](../architecture/06-runtime-view.md), [ADR-002](../architecture/09-architecture-decisions.md).
 
 ##### SCENARIO 1: The contract is exactly 0/1/2
 
@@ -2807,7 +2807,7 @@
 **I WANT** help and usage handling to avoid initialising mission state or writing files
 **SO THAT** read-only interactions never create artifacts (ADR-001).
 
-**Traceability:** [ADR-001 In-Memory State](../../architecture/09-architecture-decisions.md), [Ch. 2.1](../../architecture/02-constraints.md), [Ch. 8.5 Logging](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [ADR-001 In-Memory State](../architecture/09-architecture-decisions.md), [Ch. 2.1](../architecture/02-constraints.md), [Ch. 8.5 Logging](../architecture/08-cross-cutting-concepts.md).
 
 > **Events/notifications are not applicable** to this story; no telemetry stream is in scope
 > (Ch. 4.8.2 / Ch. 8.5).
@@ -2864,14 +2864,14 @@
 
 | Trace | Link |
 |-------|------|
-| Error strategy | [Ch. 4.5 Error Handling Strategy](../../architecture/04-solution-strategy.md) |
-| Component | [Ch. 5.3.2.1 Command Interface (error presentation)](../../architecture/05-building-block-view.md) |
-| Error hierarchy | [Ch. 6.7.1 Error Hierarchy](../../architecture/06-runtime-view.md) |
-| Propagation | [Ch. 6.7.2 Error Propagation](../../architecture/06-runtime-view.md) |
-| User experience | [Ch. 6.7.3 User Experience](../../architecture/06-runtime-view.md) |
-| Error reporting | [Ch. 4.5.3 Error Reporting](../../architecture/04-solution-strategy.md), [Ch. 8.1 Error Handling](../../architecture/08-cross-cutting-concepts.md) |
-| Diagnostics in scenarios | [Ch. 6.4.2](../../architecture/06-runtime-view.md), [Ch. 6.5.2](../../architecture/06-runtime-view.md), [Ch. 6.6.2](../../architecture/06-runtime-view.md) |
-| Glossary | [Ch. 12 Error Types](../../architecture/12-glossary.md) |
+| Error strategy | [Ch. 4.5 Error Handling Strategy](../architecture/04-solution-strategy.md) |
+| Component | [Ch. 5.3.2.1 Command Interface (error presentation)](../architecture/05-building-block-view.md) |
+| Error hierarchy | [Ch. 6.7.1 Error Hierarchy](../architecture/06-runtime-view.md) |
+| Propagation | [Ch. 6.7.2 Error Propagation](../architecture/06-runtime-view.md) |
+| User experience | [Ch. 6.7.3 User Experience](../architecture/06-runtime-view.md) |
+| Error reporting | [Ch. 4.5.3 Error Reporting](../architecture/04-solution-strategy.md), [Ch. 8.1 Error Handling](../architecture/08-cross-cutting-concepts.md) |
+| Diagnostics in scenarios | [Ch. 6.4.2](../architecture/06-runtime-view.md), [Ch. 6.5.2](../architecture/06-runtime-view.md), [Ch. 6.6.2](../architecture/06-runtime-view.md) |
+| Glossary | [Ch. 12 Error Types](../architecture/12-glossary.md) |
 
 ### Original Story
 
@@ -2968,7 +2968,7 @@
 **I WANT** one recognisable error layout across all failure classes
 **SO THAT** I can scan output consistently and know how serious a failure is.
 
-**Traceability:** [Ch. 6.7.3 Consistent Formatting](../../architecture/06-runtime-view.md), [Ch. 5.3.2.1](../../architecture/05-building-block-view.md), [Ch. 8.1](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 6.7.3 Consistent Formatting](../architecture/06-runtime-view.md), [Ch. 5.3.2.1](../architecture/05-building-block-view.md), [Ch. 8.1](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: Movement errors include the position line
 
@@ -3020,7 +3020,7 @@
 **I WANT** each error to name the offending value and the expectation
 **SO THAT** I know exactly what to change.
 
-**Traceability:** [Ch. 6.7.3 Actionable Messages / Context Preservation](../../architecture/06-runtime-view.md), [Ch. 4.5.3](../../architecture/04-solution-strategy.md).
+**Traceability:** [Ch. 6.7.3 Actionable Messages / Context Preservation](../architecture/06-runtime-view.md), [Ch. 4.5.3](../architecture/04-solution-strategy.md).
 
 ##### SCENARIO 1: Invalid command names the character
 
@@ -3083,7 +3083,7 @@
 **I WANT** errors on stderr with predictable exit codes and successes on stdout
 **SO THAT** I can compose rover runs in scripts confidently.
 
-**Traceability:** [Ch. 6.7.2](../../architecture/06-runtime-view.md), [Ch. 8.1](../../architecture/08-cross-cutting-concepts.md), [ADR-002](../../architecture/09-architecture-decisions.md).
+**Traceability:** [Ch. 6.7.2](../architecture/06-runtime-view.md), [Ch. 8.1](../architecture/08-cross-cutting-concepts.md), [ADR-002](../architecture/09-architecture-decisions.md).
 
 ##### SCENARIO 1: Domain errors exit `1`
 
@@ -3137,7 +3137,7 @@
 **I WANT** each error to be a typed object carrying actionable context
 **SO THAT** the console can render consistent messages without re-deriving details.
 
-**Traceability:** [Ch. 6.7.1 Error Hierarchy](../../architecture/06-runtime-view.md), [Ch. 4.5.2 Error Types](../../architecture/04-solution-strategy.md), [Ch. 12](../../architecture/12-glossary.md).
+**Traceability:** [Ch. 6.7.1 Error Hierarchy](../architecture/06-runtime-view.md), [Ch. 4.5.2 Error Types](../architecture/04-solution-strategy.md), [Ch. 12](../architecture/12-glossary.md).
 
 ##### SCENARIO 1: All errors share the base type
 
@@ -3188,7 +3188,7 @@
 **I WANT** errors detected in any component to bubble to the console with their type intact
 **SO THAT** classification and state context are preserved end to end.
 
-**Traceability:** [Ch. 6.7.2 Error Propagation](../../architecture/06-runtime-view.md), [Ch. 5.4.1 Interaction Flow](../../architecture/05-building-block-view.md), [Ch. 8.1](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 6.7.2 Error Propagation](../architecture/06-runtime-view.md), [Ch. 5.4.1 Interaction Flow](../architecture/05-building-block-view.md), [Ch. 8.1](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: Parser errors bubble from the parser
 
@@ -3253,7 +3253,7 @@
 **I WANT** current position attached only to movement failures
 **SO THAT** output matches the architecture's documented scenarios.
 
-**Traceability:** [Ch. 6.4.2](../../architecture/06-runtime-view.md), [Ch. 6.5.2](../../architecture/06-runtime-view.md), [Ch. 6.6.2](../../architecture/06-runtime-view.md), [Ch. 6.8.3 State Visibility](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 6.4.2](../architecture/06-runtime-view.md), [Ch. 6.5.2](../architecture/06-runtime-view.md), [Ch. 6.6.2](../architecture/06-runtime-view.md), [Ch. 6.8.3 State Visibility](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: Movement failures attach the last valid position
 
@@ -3319,7 +3319,7 @@
 **I WANT** a single renderer that owns the `Error:` prefix, the position line and stream routing
 **SO THAT** every error path produces identical formatting.
 
-**Traceability:** [Ch. 5.3.2.1](../../architecture/05-building-block-view.md), [Ch. 6.7.3](../../architecture/06-runtime-view.md), [Ch. 8.1](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 5.3.2.1](../architecture/05-building-block-view.md), [Ch. 6.7.3](../architecture/06-runtime-view.md), [Ch. 8.1](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: All error paths use the shared renderer
 
@@ -3370,7 +3370,7 @@
 **I WANT** each error logged with its class and context
 **SO THAT** I can trace failures without altering operator output.
 
-**Traceability:** [Ch. 8.5 Logging and Observability](../../architecture/08-cross-cutting-concepts.md), [Ch. 4.5.3 Basic logging](../../architecture/04-solution-strategy.md).
+**Traceability:** [Ch. 8.5 Logging and Observability](../architecture/08-cross-cutting-concepts.md), [Ch. 4.5.3 Basic logging](../architecture/04-solution-strategy.md).
 
 > **Events/notifications are not applicable** to this story; no telemetry stream is in scope
 > (Ch. 4.8.2 / Ch. 8.5).
@@ -3423,7 +3423,7 @@
 **I WANT** error reporting to write no files or persisted state
 **SO THAT** diagnostics rely solely on in-memory state (ADR-001).
 
-**Traceability:** [ADR-001 In-Memory State](../../architecture/09-architecture-decisions.md), [Ch. 2.1](../../architecture/02-constraints.md), [Ch. 6.9.3 Resource Management](../../architecture/06-runtime-view.md).
+**Traceability:** [ADR-001 In-Memory State](../architecture/09-architecture-decisions.md), [Ch. 2.1](../architecture/02-constraints.md), [Ch. 6.9.3 Resource Management](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: Error paths create no files
 
@@ -3476,12 +3476,12 @@
 
 | Trace | Link |
 |-------|------|
-| Component | [Ch. 5.3.2.5 Mission State](../../architecture/05-building-block-view.md), [Ch. 5.3.2.3 Rover Navigation](../../architecture/05-building-block-view.md) |
-| State lifecycle | [Ch. 5.6.3 State Lifecycle](../../architecture/05-building-block-view.md) |
-| Partial execution | [Ch. 6.5.3 State Consistency in Partial Execution](../../architecture/06-runtime-view.md) |
-| Guarantees | [Ch. 6.8.2 State Consistency Guarantees](../../architecture/06-runtime-view.md), [Ch. 6.8.3 State Visibility and Access](../../architecture/06-runtime-view.md) |
-| Cross-cutting | [Ch. 8.4 State Management](../../architecture/08-cross-cutting-concepts.md) |
-| Decision | [ADR-001 In-Memory State](../../architecture/09-architecture-decisions.md) |
+| Component | [Ch. 5.3.2.5 Mission State](../architecture/05-building-block-view.md), [Ch. 5.3.2.3 Rover Navigation](../architecture/05-building-block-view.md) |
+| State lifecycle | [Ch. 5.6.3 State Lifecycle](../architecture/05-building-block-view.md) |
+| Partial execution | [Ch. 6.5.3 State Consistency in Partial Execution](../architecture/06-runtime-view.md) |
+| Guarantees | [Ch. 6.8.2 State Consistency Guarantees](../architecture/06-runtime-view.md), [Ch. 6.8.3 State Visibility and Access](../architecture/06-runtime-view.md) |
+| Cross-cutting | [Ch. 8.4 State Management](../architecture/08-cross-cutting-concepts.md) |
+| Decision | [ADR-001 In-Memory State](../architecture/09-architecture-decisions.md) |
 
 ### Original Story
 
@@ -3580,7 +3580,7 @@
 **I WANT** the console to show the committed final state on success and the last valid state on failure
 **SO THAT** what I see always matches what the rover actually committed.
 
-**Traceability:** [Ch. 5.3.2.1](../../architecture/05-building-block-view.md), [Ch. 6.8.3](../../architecture/06-runtime-view.md), [Ch. 6.5.2](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 5.3.2.1](../architecture/05-building-block-view.md), [Ch. 6.8.3](../architecture/06-runtime-view.md), [Ch. 6.5.2](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: Success reports the final committed position
 
@@ -3630,7 +3630,7 @@
 **I WANT** the console to query the committed state once after execution
 **SO THAT** output reflects a consistent snapshot rather than an intermediate value.
 
-**Traceability:** [Ch. 6.8.3 State Visibility](../../architecture/06-runtime-view.md), [Ch. 5.5.2 `get_current_position`](../../architecture/05-building-block-view.md).
+**Traceability:** [Ch. 6.8.3 State Visibility](../architecture/06-runtime-view.md), [Ch. 5.5.2 `get_current_position`](../architecture/05-building-block-view.md).
 
 ##### SCENARIO 1: State is queried after navigation finishes
 
@@ -3683,7 +3683,7 @@
 **I WANT** to validate a candidate move fully before writing state
 **SO THAT** no operation can leave the rover half-updated.
 
-**Traceability:** [Ch. 6.8.2 Validation Before Mutation](../../architecture/06-runtime-view.md), [Ch. 5.3.2.3](../../architecture/05-building-block-view.md), [Ch. 5.5.2 `set_current_position`](../../architecture/05-building-block-view.md).
+**Traceability:** [Ch. 6.8.2 Validation Before Mutation](../architecture/06-runtime-view.md), [Ch. 5.3.2.3](../architecture/05-building-block-view.md), [Ch. 5.5.2 `set_current_position`](../architecture/05-building-block-view.md).
 
 ##### SCENARIO 1: A valid move commits position and heading together
 
@@ -3735,7 +3735,7 @@
 **I WANT** a rejected operation to produce zero side effects
 **SO THAT** failures are atomic without needing rollback.
 
-**Traceability:** [Ch. 6.5.3 Individual Operation Atomicity](../../architecture/06-runtime-view.md), [Ch. 6.8.2](../../architecture/06-runtime-view.md), [Ch. 8.4](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 6.5.3 Individual Operation Atomicity](../architecture/06-runtime-view.md), [Ch. 6.8.2](../architecture/06-runtime-view.md), [Ch. 8.4](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: A blocked move produces no mutation
 
@@ -3784,7 +3784,7 @@
 **I WANT** successful operations to remain committed when a later one fails
 **SO THAT** the final state equals the last successful operation.
 
-**Traceability:** [Ch. 6.5.3 No Transaction Rollback / Progressive State Updates](../../architecture/06-runtime-view.md), [Ch. 6.8.2](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 6.5.3 No Transaction Rollback / Progressive State Updates](../architecture/06-runtime-view.md), [Ch. 6.8.2](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: The obstacle example ends at the last success
 
@@ -3835,7 +3835,7 @@
 **I WANT** only navigation to write state and reads to return the last committed snapshot
 **SO THAT** state cannot be corrupted by other components or nondeterminism.
 
-**Traceability:** [Ch. 6.8.3 State Visibility and Access](../../architecture/06-runtime-view.md), [Ch. 5.4.2 Relationship Rules](../../architecture/05-building-block-view.md), [Ch. 6.8.2 Deterministic Final State](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 6.8.3 State Visibility and Access](../architecture/06-runtime-view.md), [Ch. 5.4.2 Relationship Rules](../architecture/05-building-block-view.md), [Ch. 6.8.2 Deterministic Final State](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: Same inputs yield the same final state
 
@@ -3900,7 +3900,7 @@
 **I WANT** state updates to replace position and heading as a single unit
 **SO THAT** no observer can see a half-applied update.
 
-**Traceability:** [Ch. 5.6.2 RoverState](../../architecture/05-building-block-view.md), [Ch. 6.8.2 Atomic Operation Updates](../../architecture/06-runtime-view.md), [ADR-001](../../architecture/09-architecture-decisions.md).
+**Traceability:** [Ch. 5.6.2 RoverState](../architecture/05-building-block-view.md), [Ch. 6.8.2 Atomic Operation Updates](../architecture/06-runtime-view.md), [ADR-001](../architecture/09-architecture-decisions.md).
 
 ##### SCENARIO 1: Update is one atomic replacement
 
@@ -3950,7 +3950,7 @@
 **I WANT** each invocation to own a fresh in-memory state that is never persisted
 **SO THAT** failures and prior runs cannot leak into a new mission (ADR-001).
 
-**Traceability:** [ADR-001](../../architecture/09-architecture-decisions.md), [Ch. 5.6.3 State Lifecycle](../../architecture/05-building-block-view.md), [Ch. 6.9.3](../../architecture/06-runtime-view.md).
+**Traceability:** [ADR-001](../architecture/09-architecture-decisions.md), [Ch. 5.6.3 State Lifecycle](../architecture/05-building-block-view.md), [Ch. 6.9.3](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: A new invocation starts fresh
 
@@ -4001,7 +4001,7 @@
 **I WANT** an opt-in trace of each state commit
 **SO THAT** I can verify atomicity during development without noisy default output.
 
-**Traceability:** [Ch. 8.5 Logging and Observability](../../architecture/08-cross-cutting-concepts.md), [Ch. 4.5.3 Basic logging](../../architecture/04-solution-strategy.md).
+**Traceability:** [Ch. 8.5 Logging and Observability](../architecture/08-cross-cutting-concepts.md), [Ch. 4.5.3 Basic logging](../architecture/04-solution-strategy.md).
 
 > **Events/notifications are not applicable** to this story; state changes are not published to
 > any event bus (Ch. 4.8.2 / Ch. 8.5).
@@ -4055,12 +4055,12 @@
 
 | Trace | Link |
 |-------|------|
-| Component | [Ch. 5.3.2.1 Command Interface](../../architecture/05-building-block-view.md) |
-| Whitespace handling | [Ch. 6.4.3 Error Types — Whitespace Issues (trimmed by CLI)](../../architecture/06-runtime-view.md) |
-| Validation layers | [Ch. 8.2 CLI layer / Parser layer](../../architecture/08-cross-cutting-concepts.md) |
-| Validation points | [Ch. 4.5.1 Command Input](../../architecture/04-solution-strategy.md) |
-| Edge cases | [Ch. 4.6.3 Test Data — empty command sequences](../../architecture/04-solution-strategy.md) |
-| CLI interface | [Ch. 5.5.1 External Interface](../../architecture/05-building-block-view.md), [ADR-002](../../architecture/09-architecture-decisions.md) |
+| Component | [Ch. 5.3.2.1 Command Interface](../architecture/05-building-block-view.md) |
+| Whitespace handling | [Ch. 6.4.3 Error Types — Whitespace Issues (trimmed by CLI)](../architecture/06-runtime-view.md) |
+| Validation layers | [Ch. 8.2 CLI layer / Parser layer](../architecture/08-cross-cutting-concepts.md) |
+| Validation points | [Ch. 4.5.1 Command Input](../architecture/04-solution-strategy.md) |
+| Edge cases | [Ch. 4.6.3 Test Data — empty command sequences](../architecture/04-solution-strategy.md) |
+| CLI interface | [Ch. 5.5.1 External Interface](../architecture/05-building-block-view.md), [ADR-002](../architecture/09-architecture-decisions.md) |
 
 ### Original Story
 
@@ -4157,7 +4157,7 @@
 **I WANT** the CLI to strip leading and trailing whitespace from each argument
 **SO THAT** copy-pasted values with padding still work.
 
-**Traceability:** [Ch. 6.4.3](../../architecture/06-runtime-view.md), [Ch. 8.2 CLI layer](../../architecture/08-cross-cutting-concepts.md), [Ch. 5.3.2.1](../../architecture/05-building-block-view.md).
+**Traceability:** [Ch. 6.4.3](../architecture/06-runtime-view.md), [Ch. 8.2 CLI layer](../architecture/08-cross-cutting-concepts.md), [Ch. 5.3.2.1](../architecture/05-building-block-view.md).
 
 ##### SCENARIO 1: Command string is trimmed
 
@@ -4206,7 +4206,7 @@
 **I WANT** multiple spaces or tabs between tokens to be treated as a single separator
 **SO THAT** aligned or tab-separated input is accepted.
 
-**Traceability:** [Ch. 5.5.1 Value formats](../../architecture/05-building-block-view.md), [Ch. 8.2](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 5.5.1 Value formats](../architecture/05-building-block-view.md), [Ch. 8.2](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: Multiple spaces collapse for the position
 
@@ -4256,7 +4256,7 @@
 **I WANT** the CLI to leave the inside of the command string untouched
 **SO THAT** real errors are never masked by over-eager cleanup.
 
-**Traceability:** [Ch. 6.4.3](../../architecture/06-runtime-view.md), [Ch. 8.2 Parser-layer validation](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 6.4.3](../architecture/06-runtime-view.md), [Ch. 8.2 Parser-layer validation](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: Internal spaces are preserved for validation
 
@@ -4294,7 +4294,7 @@
 **I WANT** normalization to strip only leading/trailing whitespace
 **SO THAT** internal characters remain subject to strict validation.
 
-**Traceability:** [Ch. 6.4.3 Whitespace Issues](../../architecture/06-runtime-view.md), [Ch. 8.2](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 6.4.3 Whitespace Issues](../architecture/06-runtime-view.md), [Ch. 8.2](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: Outer whitespace is removed
 
@@ -4343,7 +4343,7 @@
 **I WANT** a blank input to become an explicit empty-sequence error
 **SO THAT** whitespace-only missions are never silently accepted.
 
-**Traceability:** [Ch. 6.4.3 Empty Sequence](../../architecture/06-runtime-view.md), [Ch. 4.6.3 Edge Cases](../../architecture/04-solution-strategy.md), ROVER-BE-002.3.
+**Traceability:** [Ch. 6.4.3 Empty Sequence](../architecture/06-runtime-view.md), [Ch. 4.6.3 Edge Cases](../architecture/04-solution-strategy.md), ROVER-BE-002.3.
 
 ##### SCENARIO 1: Spaces-only input is rejected
 
@@ -4381,7 +4381,7 @@
 **I WANT** position and grid inputs split on one-or-more whitespace characters
 **SO THAT** extra spacing does not change the parsed values.
 
-**Traceability:** [Ch. 5.5.1 Value formats](../../architecture/05-building-block-view.md), [Ch. 8.2](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 5.5.1 Value formats](../architecture/05-building-block-view.md), [Ch. 8.2](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: Multiple spaces tokenize correctly
 
@@ -4430,7 +4430,7 @@
 **I WANT** normalization to be a pure, repeatable function
 **SO THAT** re-processing input never changes the result.
 
-**Traceability:** [Ch. 8.2](../../architecture/08-cross-cutting-concepts.md), [Ch. 5.7.1 Testability (pure functions)](../../architecture/05-building-block-view.md).
+**Traceability:** [Ch. 8.2](../architecture/08-cross-cutting-concepts.md), [Ch. 5.7.1 Testability (pure functions)](../architecture/05-building-block-view.md).
 
 ##### SCENARIO 1: Applying normalization twice equals once
 
@@ -4481,7 +4481,7 @@
 **I WANT** one normalization helper used before every validation layer
 **SO THAT** whitespace rules cannot drift between inputs.
 
-**Traceability:** [Ch. 5.3.2.1](../../architecture/05-building-block-view.md), [Ch. 8.2](../../architecture/08-cross-cutting-concepts.md), [ADR-002](../../architecture/09-architecture-decisions.md).
+**Traceability:** [Ch. 5.3.2.1](../architecture/05-building-block-view.md), [Ch. 8.2](../architecture/08-cross-cutting-concepts.md), [ADR-002](../architecture/09-architecture-decisions.md).
 
 ##### SCENARIO 1: One helper handles all three inputs
 
@@ -4530,7 +4530,7 @@
 **I WANT** an opt-in log of raw vs normalized input
 **SO THAT** I can diagnose surprising input handling.
 
-**Traceability:** [Ch. 8.5 Logging and Observability](../../architecture/08-cross-cutting-concepts.md), [Ch. 4.5.3](../../architecture/04-solution-strategy.md).
+**Traceability:** [Ch. 8.5 Logging and Observability](../architecture/08-cross-cutting-concepts.md), [Ch. 4.5.3](../architecture/04-solution-strategy.md).
 
 > **Events/notifications are not applicable** to this story; no telemetry stream is in scope
 > (Ch. 4.8.2 / Ch. 8.5).
@@ -4582,7 +4582,7 @@
 **I WANT** normalization to touch no files or state
 **SO THAT** input hygiene never mutates mission data (ADR-001).
 
-**Traceability:** [ADR-001](../../architecture/09-architecture-decisions.md), [Ch. 2.1](../../architecture/02-constraints.md), [Ch. 6.9.3](../../architecture/06-runtime-view.md).
+**Traceability:** [ADR-001](../architecture/09-architecture-decisions.md), [Ch. 2.1](../architecture/02-constraints.md), [Ch. 6.9.3](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: No files are written
 
@@ -4639,14 +4639,14 @@
 
 | Trace | Link |
 |-------|------|
-| Decision | [ADR-001 — optional JSON persistence for mission snapshots](../../architecture/09-architecture-decisions.md) |
-| File I/O interface | [Ch. 3.2.2 External Interfaces — Load/save snapshots](../../architecture/03-context-and-scope.md) |
-| Persistence criticality | [Ch. 3.5 State Persistence (optional, Low)](../../architecture/03-context-and-scope.md) |
-| Extension points | [Ch. 4.8.2 / 4.8.3 Future Extensions — JSON persistence](../../architecture/04-solution-strategy.md) |
-| Initial scope exclusion | [Ch. 5.8.2 No persistence between invocations](../../architecture/05-building-block-view.md) |
-| Data format constraint | [Ch. 2.3 Simple Data Formats (text/JSON)](../../architecture/02-constraints.md) |
-| Technical debt | [Ch. 11.2 Hardcoded obstacle configuration](../../architecture/11-risks-and-technical-debts.md) |
-| Component | [Ch. 5.3.2.5 Mission State](../../architecture/05-building-block-view.md), [Ch. 5.3.2.4 Grid Management](../../architecture/05-building-block-view.md) |
+| Decision | [ADR-001 — optional JSON persistence for mission snapshots](../architecture/09-architecture-decisions.md) |
+| File I/O interface | [Ch. 3.2.2 External Interfaces — Load/save snapshots](../architecture/03-context-and-scope.md) |
+| Persistence criticality | [Ch. 3.5 State Persistence (optional, Low)](../architecture/03-context-and-scope.md) |
+| Extension points | [Ch. 4.8.2 / 4.8.3 Future Extensions — JSON persistence](../architecture/04-solution-strategy.md) |
+| Initial scope exclusion | [Ch. 5.8.2 No persistence between invocations](../architecture/05-building-block-view.md) |
+| Data format constraint | [Ch. 2.3 Simple Data Formats (text/JSON)](../architecture/02-constraints.md) |
+| Technical debt | [Ch. 11.2 Hardcoded obstacle configuration](../architecture/11-risks-and-technical-debts.md) |
+| Component | [Ch. 5.3.2.5 Mission State](../architecture/05-building-block-view.md), [Ch. 5.3.2.4 Grid Management](../architecture/05-building-block-view.md) |
 
 ### Original Story
 
@@ -4743,7 +4743,7 @@
 **I WANT** `--save-snapshot <path>` and `--load-snapshot <path>` flags that are off by default
 **SO THAT** persistence is available on demand without affecting normal runs.
 
-**Traceability:** [Ch. 5.3.2.1](../../architecture/05-building-block-view.md), [Ch. 5.5.1](../../architecture/05-building-block-view.md), [ADR-002](../../architecture/09-architecture-decisions.md), [ADR-001](../../architecture/09-architecture-decisions.md).
+**Traceability:** [Ch. 5.3.2.1](../architecture/05-building-block-view.md), [Ch. 5.5.1](../architecture/05-building-block-view.md), [ADR-002](../architecture/09-architecture-decisions.md), [ADR-001](../architecture/09-architecture-decisions.md).
 
 ##### SCENARIO 1: Both flags are parsed as file paths
 
@@ -4794,7 +4794,7 @@
 **I WANT** clear feedback when a snapshot is saved, loaded, or fails
 **SO THAT** I know whether persistence succeeded.
 
-**Traceability:** [Ch. 6.7.3 User Experience](../../architecture/06-runtime-view.md), [Ch. 8.1 Error Handling](../../architecture/08-cross-cutting-concepts.md), [Ch. 5.3.2.1](../../architecture/05-building-block-view.md).
+**Traceability:** [Ch. 6.7.3 User Experience](../architecture/06-runtime-view.md), [Ch. 8.1 Error Handling](../architecture/08-cross-cutting-concepts.md), [Ch. 5.3.2.1](../architecture/05-building-block-view.md).
 
 ##### SCENARIO 1: A successful save is confirmed
 
@@ -4846,7 +4846,7 @@
 **I WANT** explicit `--grid`/`--position` to override snapshot values
 **SO THAT** I can resume from a snapshot yet still adjust the mission.
 
-**Traceability:** [Ch. 5.5.1](../../architecture/05-building-block-view.md), [Ch. 8.2 Layered Validation](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 5.5.1](../architecture/05-building-block-view.md), [Ch. 8.2 Layered Validation](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: Load-only uses the snapshot values
 
@@ -4899,7 +4899,7 @@
 **I WANT** a documented, versioned JSON schema for snapshots
 **SO THAT** future changes remain backward-detectable.
 
-**Traceability:** [ADR-001](../../architecture/09-architecture-decisions.md), [Ch. 2.3 Simple Data Formats](../../architecture/02-constraints.md), [Ch. 3.2.2 File I/O](../../architecture/03-context-and-scope.md).
+**Traceability:** [ADR-001](../architecture/09-architecture-decisions.md), [Ch. 2.3 Simple Data Formats](../architecture/02-constraints.md), [Ch. 3.2.2 File I/O](../architecture/03-context-and-scope.md).
 
 ##### SCENARIO 1: The schema carries version, grid, state and status
 
@@ -4948,7 +4948,7 @@
 **I WANT** to capture the grid and last valid state into a snapshot
 **SO THAT** the persisted data is complete and trustworthy.
 
-**Traceability:** [Ch. 5.3.2.5](../../architecture/05-building-block-view.md), [Ch. 5.3.2.4](../../architecture/05-building-block-view.md), [Ch. 6.8.3 State Visibility](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 5.3.2.5](../architecture/05-building-block-view.md), [Ch. 5.3.2.4](../architecture/05-building-block-view.md), [Ch. 6.8.3 State Visibility](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: A successful mission captures its final state
 
@@ -4998,7 +4998,7 @@
 **I WANT** to validate every loaded snapshot before using it
 **SO THAT** corrupt or hostile files cannot corrupt a mission.
 
-**Traceability:** [Ch. 6.7.1 ValidationError hierarchy](../../architecture/06-runtime-view.md), [Ch. 8.2](../../architecture/08-cross-cutting-concepts.md), [Ch. 4.5.1](../../architecture/04-solution-strategy.md).
+**Traceability:** [Ch. 6.7.1 ValidationError hierarchy](../architecture/06-runtime-view.md), [Ch. 8.2](../architecture/08-cross-cutting-concepts.md), [Ch. 4.5.1](../architecture/04-solution-strategy.md).
 
 ##### SCENARIO 1: A valid snapshot yields grid and state
 
@@ -5074,7 +5074,7 @@
 **I WANT** a valid snapshot to initialise state in one step, and an invalid one to change nothing
 **SO THAT** restore is all-or-nothing.
 
-**Traceability:** [Ch. 6.8.2 Validation Before Mutation](../../architecture/06-runtime-view.md), [Ch. 5.3.2.5](../../architecture/05-building-block-view.md), [ADR-001](../../architecture/09-architecture-decisions.md).
+**Traceability:** [Ch. 6.8.2 Validation Before Mutation](../architecture/06-runtime-view.md), [Ch. 5.3.2.5](../architecture/05-building-block-view.md), [ADR-001](../architecture/09-architecture-decisions.md).
 
 ##### SCENARIO 1: A valid snapshot initialises the mission
 
@@ -5137,7 +5137,7 @@
 **I WANT** save→load to reproduce the exact state
 **SO THAT** snapshots can be trusted for resume and audit.
 
-**Traceability:** [Ch. 3.2.2 File I/O](../../architecture/03-context-and-scope.md), [Ch. 2.3](../../architecture/02-constraints.md).
+**Traceability:** [Ch. 3.2.2 File I/O](../architecture/03-context-and-scope.md), [Ch. 2.3](../architecture/02-constraints.md).
 
 ##### SCENARIO 1: Save then load reproduces the state
 
@@ -5188,7 +5188,7 @@
 **I WANT** snapshot I/O isolated behind a small adapter that writes atomically
 **SO THAT** a crash cannot leave a half-written snapshot.
 
-**Traceability:** [ADR-001](../../architecture/09-architecture-decisions.md), [ADR-002 standard library only](../../architecture/09-architecture-decisions.md), [Ch. 2.1 Minimal Dependencies](../../architecture/02-constraints.md).
+**Traceability:** [ADR-001](../architecture/09-architecture-decisions.md), [ADR-002 standard library only](../architecture/09-architecture-decisions.md), [Ch. 2.1 Minimal Dependencies](../architecture/02-constraints.md).
 
 ##### SCENARIO 1: JSON I/O uses only the standard library
 
@@ -5240,7 +5240,7 @@
 **I WANT** no snapshot I/O unless explicitly requested
 **SO THAT** the ADR-001 in-memory guarantee remains the default.
 
-**Traceability:** [ADR-001](../../architecture/09-architecture-decisions.md), [Ch. 5.8.2 No persistence between invocations](../../architecture/05-building-block-view.md), [Ch. 7.5.2 Transient state](../../architecture/07-deployment-view.md).
+**Traceability:** [ADR-001](../architecture/09-architecture-decisions.md), [Ch. 5.8.2 No persistence between invocations](../architecture/05-building-block-view.md), [Ch. 7.5.2 Transient state](../architecture/07-deployment-view.md).
 
 ##### SCENARIO 1: Default runs write no files
 
@@ -5292,7 +5292,7 @@
 **I WANT** snapshot operations logged at an appropriate level
 **SO THAT** I can audit persistence without noisy default output.
 
-**Traceability:** [Ch. 8.5 Logging and Observability](../../architecture/08-cross-cutting-concepts.md), [Ch. 4.5.3](../../architecture/04-solution-strategy.md).
+**Traceability:** [Ch. 8.5 Logging and Observability](../architecture/08-cross-cutting-concepts.md), [Ch. 4.5.3](../architecture/04-solution-strategy.md).
 
 > **Events/notifications are not applicable** to this story; snapshots are file-based, not event-driven
 > (Ch. 4.8.2 / Ch. 8.5).
@@ -5351,12 +5351,12 @@
 
 | Trace | Link |
 |-------|------|
-| Logging concept | [Ch. 8.5 Logging and Observability](../../architecture/08-cross-cutting-concepts.md) |
-| Error reporting / basic logging | [Ch. 4.5.3 Error Reporting](../../architecture/04-solution-strategy.md) |
-| Zero infrastructure | [Ch. 2.4 Zero Infrastructure](../../architecture/02-constraints.md), [Ch. 7.5 No Operational Infrastructure](../../architecture/07-deployment-view.md) |
-| No network / no persistence | [Ch. 6.9.3 Resource Management](../../architecture/06-runtime-view.md) |
-| Runtime flow to trace | [Ch. 6.3.3 Step-by-Step Analysis](../../architecture/06-runtime-view.md) |
-| Decisions | [ADR-001](../../architecture/09-architecture-decisions.md), [ADR-002 standard library only](../../architecture/09-architecture-decisions.md) |
+| Logging concept | [Ch. 8.5 Logging and Observability](../architecture/08-cross-cutting-concepts.md) |
+| Error reporting / basic logging | [Ch. 4.5.3 Error Reporting](../architecture/04-solution-strategy.md) |
+| Zero infrastructure | [Ch. 2.4 Zero Infrastructure](../architecture/02-constraints.md), [Ch. 7.5 No Operational Infrastructure](../architecture/07-deployment-view.md) |
+| No network / no persistence | [Ch. 6.9.3 Resource Management](../architecture/06-runtime-view.md) |
+| Runtime flow to trace | [Ch. 6.3.3 Step-by-Step Analysis](../architecture/06-runtime-view.md) |
+| Decisions | [ADR-001](../architecture/09-architecture-decisions.md), [ADR-002 standard library only](../architecture/09-architecture-decisions.md) |
 
 ### Original Story
 
@@ -5455,7 +5455,7 @@
 **I WANT** a `--debug`/`--log-level` flag and an environment variable, with flags taking precedence
 **SO THAT** I can enable diagnostics per run or per shell.
 
-**Traceability:** [Ch. 8.5](../../architecture/08-cross-cutting-concepts.md), [Ch. 5.3.2.1](../../architecture/05-building-block-view.md), [ADR-002](../../architecture/09-architecture-decisions.md).
+**Traceability:** [Ch. 8.5](../architecture/08-cross-cutting-concepts.md), [Ch. 5.3.2.1](../architecture/05-building-block-view.md), [ADR-002](../architecture/09-architecture-decisions.md).
 
 ##### SCENARIO 1: Defaults keep logging off
 
@@ -5517,7 +5517,7 @@
 **I WANT** logs and results kept on separate streams
 **SO THAT** piping `Final position:` output stays clean.
 
-**Traceability:** [Ch. 8.5](../../architecture/08-cross-cutting-concepts.md), [Ch. 6.7.3](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 8.5](../architecture/08-cross-cutting-concepts.md), [Ch. 6.7.3](../architecture/06-runtime-view.md).
 
 ##### SCENARIO 1: Debug trace goes to stderr
 
@@ -5568,7 +5568,7 @@
 **I WANT** each log line to be both human-readable and machine-parseable
 **SO THAT** I can skim it or grep it.
 
-**Traceability:** [Ch. 8.5](../../architecture/08-cross-cutting-concepts.md), [Ch. 10 Simplicity](../../architecture/10-quality-requirements.md).
+**Traceability:** [Ch. 8.5](../architecture/08-cross-cutting-concepts.md), [Ch. 10 Simplicity](../architecture/10-quality-requirements.md).
 
 ##### SCENARIO 1: Records show level, event and context
 
@@ -5619,7 +5619,7 @@
 **I WANT** lifecycle and per-operation events emitted at defined points
 **SO THAT** the trace reflects the real execution order.
 
-**Traceability:** [Ch. 6.3.3 Step-by-Step Analysis](../../architecture/06-runtime-view.md), [Ch. 5.4.1 Interaction Flow](../../architecture/05-building-block-view.md), [Ch. 8.5](../../architecture/08-cross-cutting-concepts.md).
+**Traceability:** [Ch. 6.3.3 Step-by-Step Analysis](../architecture/06-runtime-view.md), [Ch. 5.4.1 Interaction Flow](../architecture/05-building-block-view.md), [Ch. 8.5](../architecture/08-cross-cutting-concepts.md).
 
 ##### SCENARIO 1: Mission start is logged with configuration
 
@@ -5669,7 +5669,7 @@
 **I WANT** every event to use a consistent field schema
 **SO THAT** logs can be parsed and reasoned about reliably.
 
-**Traceability:** [Ch. 8.5](../../architecture/08-cross-cutting-concepts.md), [Ch. 5.7.1 Testability](../../architecture/05-building-block-view.md).
+**Traceability:** [Ch. 8.5](../architecture/08-cross-cutting-concepts.md), [Ch. 5.7.1 Testability](../architecture/05-building-block-view.md).
 
 ##### SCENARIO 1: Required fields are always present
 
@@ -5719,7 +5719,7 @@
 **I WANT** logging to never alter domain behaviour or propagate its own failures
 **SO THAT** diagnostics are always safe to enable.
 
-**Traceability:** [Ch. 8.5 (logging optional/disable-able)](../../architecture/08-cross-cutting-concepts.md), [Ch. 6.8.2](../../architecture/06-runtime-view.md), [Ch. 10 Reliability](../../architecture/10-quality-requirements.md).
+**Traceability:** [Ch. 8.5 (logging optional/disable-able)](../architecture/08-cross-cutting-concepts.md), [Ch. 6.8.2](../architecture/06-runtime-view.md), [Ch. 10 Reliability](../architecture/10-quality-requirements.md).
 
 ##### SCENARIO 1: Logging does not mutate state
 
@@ -5771,7 +5771,7 @@
 **I WANT** a single logging setup point built on the standard library
 **SO THAT** every module logs consistently with no external dependency.
 
-**Traceability:** [Ch. 8.5](../../architecture/08-cross-cutting-concepts.md), [ADR-002](../../architecture/09-architecture-decisions.md), [Ch. 2.1 Minimal Dependencies](../../architecture/02-constraints.md).
+**Traceability:** [Ch. 8.5](../architecture/08-cross-cutting-concepts.md), [ADR-002](../architecture/09-architecture-decisions.md), [Ch. 2.1 Minimal Dependencies](../architecture/02-constraints.md).
 
 ##### SCENARIO 1: Standard library only
 
@@ -5823,7 +5823,7 @@
 **I WANT** a stderr console handler with a stable formatter
 **SO THAT** logging stays local and pipeline-friendly (zero infrastructure).
 
-**Traceability:** [Ch. 8.5 (console-based only)](../../architecture/08-cross-cutting-concepts.md), [Ch. 7.5.1 No operational infrastructure](../../architecture/07-deployment-view.md), [Ch. 2.4 Zero Infrastructure](../../architecture/02-constraints.md).
+**Traceability:** [Ch. 8.5 (console-based only)](../architecture/08-cross-cutting-concepts.md), [Ch. 7.5.1 No operational infrastructure](../architecture/07-deployment-view.md), [Ch. 2.4 Zero Infrastructure](../architecture/02-constraints.md).
 
 ##### SCENARIO 1: Logs are written to stderr only
 
@@ -5874,7 +5874,7 @@
 **I WANT** logging to be fully disable-able with negligible cost and no persistence
 **SO THAT** clean CLI output and the zero-infrastructure constraint are preserved.
 
-**Traceability:** [Ch. 8.5 (can be disabled for clean output)](../../architecture/08-cross-cutting-concepts.md), [Ch. 2.4](../../architecture/02-constraints.md), [Ch. 6.9.3](../../architecture/06-runtime-view.md).
+**Traceability:** [Ch. 8.5 (can be disabled for clean output)](../architecture/08-cross-cutting-concepts.md), [Ch. 2.4](../architecture/02-constraints.md), [Ch. 6.9.3](../architecture/06-runtime-view.md).
 
 > **Events/notifications are not applicable** to this story; logging is local console output, not an
 > event stream (Ch. 4.8.2 / Ch. 8.5).
@@ -5936,7 +5936,7 @@
 **I WANT** the project to build into a Docker image that runs the pytest suite by default
 **SO THAT** tests run identically on my machine and in CI.
 
-**Traceability:** [Ch. 7.4 Deployment Process](../../architecture/07-deployment-view.md), [Ch. 2.4 Zero Infrastructure](../../architecture/02-constraints.md), [Ch. 2.1 Minimal Dependencies](../../architecture/02-constraints.md).
+**Traceability:** [Ch. 7.4 Deployment Process](../architecture/07-deployment-view.md), [Ch. 2.4 Zero Infrastructure](../architecture/02-constraints.md), [Ch. 2.1 Minimal Dependencies](../architecture/02-constraints.md).
 
 ##### SCENARIO 1: The Dockerfile builds successfully
 

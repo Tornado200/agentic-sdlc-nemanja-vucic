@@ -1,7 +1,9 @@
 import argparse
+import sys
 
-from mars_rover.grid import Grid
+from mars_rover.grid import BoundaryError, Grid, ObstacleError
 from mars_rover.navigation import Rover
+from mars_rover.validation import InvalidCommandError
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -14,6 +16,17 @@ def main(argv: list[str] | None = None) -> int:
     x, y, heading = args.position.split()
     width, height = args.grid.split()
     rover = Rover(int(x), int(y), heading, Grid(int(width), int(height)))
-    rover.execute(args.commands)
+    try:
+        rover.execute(args.commands)
+    except InvalidCommandError as error:
+        print(f"Error: {error}", file=sys.stderr)
+        return 1
+    except (BoundaryError, ObstacleError) as error:
+        print(f"Error: {error}", file=sys.stderr)
+        print(
+            f"Current position: {rover.x} {rover.y} {rover.heading}",
+            file=sys.stderr,
+        )
+        return 1
     print(f"Final position: {rover.x} {rover.y} {rover.heading}")
     return 0

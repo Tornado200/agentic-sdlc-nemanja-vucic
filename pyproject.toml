@@ -3,12 +3,24 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "sdp-course"
+name = "mars-rover-kata"
 version = "0.1.0"
 requires-python = ">=3.12"
 
+[project.scripts]
+mars-rover = "mars_rover.cli:main"
+
 [project.optional-dependencies]
-dev = ["pytest"]
+dev = [
+    "pytest",
+    "pytest-cov",
+    "ruff",
+    "black",
+    "isort",
+    "sphinx>=9.1",
+    "myst-parser>=5.2",
+    "sphinx-rtd-theme>=3.0",
+]
 
 [tool.setuptools]
 packages = ["mars_rover"]

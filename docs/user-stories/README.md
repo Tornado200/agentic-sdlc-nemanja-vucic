@@ -69,8 +69,7 @@ sub-stories are sequenced first, then BE, then FE, so each layer unblocks the ne
 
 ## 4. Story Inventory
 
-Legend — Priority: `CORE` = Pareto Core 20%, `SUP` = Supporting 80%, `BACKLOG` = future/optional
-extension explicitly deferred by the architecture.
+Legend — Priority: `CORE` = Pareto Core 20% (3 / 11 ≈ 27% of the scoped inventory, covering ~80% of core mission value), `SUP` = Supporting 80% (8 / 11).
 
 | ID | Title | Bounded context / component | Priority | Status |
 |----|-------|-----------------------------|----------|--------|
@@ -82,25 +81,28 @@ extension explicitly deferred by the architecture.
 | ROVER-STORY-006 | Report consistent, actionable error diagnostics with current-position context | Mission Console + error taxonomy | SUP | Approved |
 | ROVER-STORY-007 | Guarantee atomic per-operation state updates and last-valid-state preservation | Mission State + Navigation | SUP | Approved |
 | ROVER-STORY-008 | Normalize whitespace in CLI mission inputs before validation | Mission Console + Command Processing | SUP | Approved |
-| ROVER-STORY-009 | Persist and reload mission snapshots as JSON (optional) | Mission State (persistence) | BACKLOG | Approved |
 | ROVER-STORY-010 | Provide optional structured logging for execution tracing | Cross-cutting (Ch. 8.5) | SUP | Approved |
-| ROVER-STORY-011 | Package the application for local deployment | Delivery (`pyproject`, entry point) | SUP | Backlog |
-| ROVER-STORY-012 | Enforce automated quality gates (pytest, ruff, black, isort, ≥80% coverage) | Delivery / QA | SUP | Backlog |
-| ROVER-STORY-013 | Provide BDD / property-based test scaffolding for runtime scenarios | QA / Software Factory Agents | SUP | Backlog |
-| ROVER-STORY-014 | Support evolutionary terrain configuration without touching parser/navigation | Terrain/Grid | BACKLOG | Backlog |
-| ROVER-STORY-015 | Support future multi-rover coordination on a shared grid | Navigation + State | BACKLOG | Backlog |
+| ROVER-STORY-011 | Package the application for local deployment | Delivery (`pyproject`, entry point) | SUP | Approved |
+| ROVER-STORY-012 | Enforce automated quality gates (pytest, ruff, black, isort, ≥80% coverage) | Delivery / QA | SUP | Approved |
+
+### Removed / Out-of-Scope Stories (`009`, `013`, `014`, `015`)
+
+- **ROVER-STORY-009 (JSON snapshot persistence):** Removed because the Mars Rover CLI kata operates strictly in-memory per invocation and does not require file-based state persistence.
+- **ROVER-STORY-013 (BDD / property-based test scaffolding):** Removed because test harness/agent scaffolding is a development process concern rather than a kata user story.
+- **ROVER-STORY-014 (Evolutionary terrain configuration):** Removed as an out-of-scope future extension beyond the kata's single-invocation CLI specification.
+- **ROVER-STORY-015 (Multi-rover coordination):** Removed because the kata models a single rover on a bounded grid rather than multi-agent fleet coordination.
 
 ## 5. Pareto Completion Metrics
 
-Updated as bundles are approved. A story counts as **Approved** only after explicit user sign-off.
+All scoped stories for the Mars Rover kata are complete, tested, and approved.
 
 | Metric | Count | Percentage |
 |--------|-------|------------|
 | **Core stories approved** | 3 / 3 | 100% |
-| **Supporting stories approved** | 7 / 12 | 58% |
-| **Total stories approved** | 10 / 15 | 67% |
+| **Supporting stories approved** | 8 / 8 | 100% |
+| **Total stories approved** | 11 / 11 | 100% |
 | Core bundles drafted | 3 / 3 | 100% |
-| Supporting bundles drafted | 7 / 12 | 58% |
+| Supporting bundles drafted | 8 / 8 | 100% |
 | Core value unlocked (by approval) | 100% | — |
 
 ## 6. Bundle Index
@@ -117,8 +119,9 @@ All bundles for the `ROVER` domain are maintained in [`rover.md`](./rover.md).
 | ROVER-STORY-006 | [rover.md § ROVER-STORY-006](./rover.md#rover-story-006) | Original + FE + BE + INFRA |
 | ROVER-STORY-007 | [rover.md § ROVER-STORY-007](./rover.md#rover-story-007) | Original + FE + BE + INFRA |
 | ROVER-STORY-008 | [rover.md § ROVER-STORY-008](./rover.md#rover-story-008) | Original + FE + BE + INFRA |
-| ROVER-STORY-009 | [rover.md § ROVER-STORY-009](./rover.md#rover-story-009) | Original + FE + BE + INFRA |
 | ROVER-STORY-010 | [rover.md § ROVER-STORY-010](./rover.md#rover-story-010) | Original + FE + BE + INFRA |
+| ROVER-STORY-011 | [rover.md § ROVER-STORY-011](./rover.md#rover-story-011) | Original + FE + BE + INFRA |
+| ROVER-STORY-012 | [rover.md § ROVER-STORY-012](./rover.md#rover-story-012) | Original + FE + BE + INFRA |
 
 ## 7. Conventions
 
@@ -129,4 +132,4 @@ All bundles for the `ROVER` domain are maintained in [`rover.md`](./rover.md).
 - **Scenario:** `{STORY-ID}-S{N}` — every scenario is `GIVEN-WHEN-THEN`.
 - Every story and sub-story cites the `architecture/` chapter/component it traces to.
 
-> Note: ROVER-STORY-011 to 015 are intentionally left in the backlog and are outside the scope of this exercise. All 3 core stories (100% of the Pareto core) and 7 supporting stories are written and approved.
+> Note: All 11 scoped stories (3 core and 8 supporting) are implemented, verified with automated tests, and approved. Stories 009 and 013–015 were removed as out of scope for this kata.

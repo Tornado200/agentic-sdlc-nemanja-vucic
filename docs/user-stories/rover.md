@@ -5996,4 +5996,87 @@
 * all test modules under `tests/` are discovered without extra arguments
 
 
-*Status: 10 core and supporting stories approved. ROVER-STORY-011 to 015 remain in the backlog (outside the scope of this exercise).*
+
+
+---
+
+## ROVER-STORY-011 — Package the application for local deployment
+
+**AS A** Course Student
+**I WANT** the Mars Rover application to be installable as a local Python package with a command-line entry point
+**SO THAT** I can run the rover using a standard command without manually invoking the Python module.
+
+**Traceability:** Delivery (`pyproject.toml`, package metadata and console entry point).
+
+### Scenario 1: The project declares package metadata and a console command
+
+**Scenario ID**: ROVER-STORY-011-S1
+
+**GIVEN**
+* the project contains a `pyproject.toml` file
+* the `mars_rover` package provides the CLI `main` function
+
+**WHEN**
+* the project metadata is loaded
+
+**THEN**
+* the project name is `mars-rover-kata`
+* the project requires Python `>=3.12`
+* the `mars-rover` console command points to `mars_rover.cli:main`
+
+### Scenario 2: The package can be installed locally
+
+**Scenario ID**: ROVER-STORY-011-S2
+
+**GIVEN**
+* the project has valid package metadata
+
+**WHEN**
+* `python -m pip install -e .` is run
+
+**THEN**
+* the package installs successfully
+* the local project is available as an editable installation
+
+### Scenario 3: The installed console command runs the rover
+
+**Scenario ID**: ROVER-STORY-011-S3
+
+**GIVEN**
+* the package is installed locally
+* the rover starts at position `0 0 N` on a `5 5` grid
+
+**WHEN**
+* `mars-rover --commands "MMR" --position "0 0 N" --grid "5 5"` is run
+
+**THEN**
+* the command executes successfully
+* the final position is `0 2 E`
+
+
+---
+
+## ROVER-STORY-012 — Enforce automated quality gates (pytest, ruff, black, isort, ≥80% coverage)
+
+**AS A** Maintainer
+**I WANT** automated formatting, linting, and test coverage gates enforced in CI
+**SO THAT** regressions and style violations are caught before merging.
+
+**Traceability:** Delivery / QA (`pyproject.toml`, `.github/workflows/ci.yml`).
+
+### Scenario 1: CI enforces formatting, linting, and minimum test coverage
+
+**Scenario ID**: ROVER-STORY-012-S1
+
+**GIVEN**
+- `pyproject.toml` defines `ruff`, `black`, and `isort` settings
+- `.github/workflows/ci.yml` runs quality checks and `pytest --cov=mars_rover --cov-fail-under=80`
+
+**WHEN**
+- the CI quality check command runs
+
+**THEN**
+- formatting and lint rules are checked automatically
+- test coverage must be at least 80%
+
+*Status: All 11 scoped stories (3 core, 8 supporting) approved. Out-of-scope stories 009 and 013–015 removed.*

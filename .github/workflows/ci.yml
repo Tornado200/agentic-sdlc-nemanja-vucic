@@ -18,5 +18,6 @@ jobs:
       - name: Build Docker image
         run: docker build -t kata-tests .
 
-      - name: Run tests
-        run: docker run --rm kata-tests
+      - name: Run quality gates and tests
+        run: |
+          docker run --rm kata-tests sh -c "ruff check . && black --check . && isort --check-only . && pytest --cov=mars_rover --cov-report=term-missing --cov-fail-under=80"

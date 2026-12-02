@@ -75,3 +75,25 @@ This project builds on workflows and artifacts from Modules 1–5 (Git workflow,
 - [x] Module 4: CI/CD — deployment pipeline agent
 - [x] Module 5: TDD/BDD — multi-agent test system
 - [x] Module 6: Final Project — Mars Rover kata, Sphinx docs & GitHub Pages
+
+
+## Quick Start (Defense)
+
+Requirements: Git and Docker.
+
+Run the rover demo:
+
+    ./run.sh
+
+Run the test suite:
+
+    ./test.sh
+
+Alternatively, use Make:
+
+    make build
+    make demo
+    make test
+
+The application and its dependencies run inside Docker, so a local Python
+installation or virtual environment is not required.

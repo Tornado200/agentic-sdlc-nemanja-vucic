@@ -1,3 +1,6 @@
+import subprocess  # nosec B404
+import sys
+
 import pytest
 
 from mars_rover.cli import main
@@ -157,3 +160,28 @@ def test_rover_fe_003_1_s2_boundary_error_reports_reason_and_current_position(ca
     assert "Current position: 0 2 W" in captured.err
     assert "Final position:" not in captured.out
     assert exit_code == 1
+
+
+def test_rover_fe_001_1_s4_module_entry_point_runs_the_cli():
+    # GIVEN the package is run as a module
+
+    # WHEN python -m mars_rover is invoked with the canonical mission
+    result = subprocess.run(  # nosec B603
+        [
+            sys.executable,
+            "-m",
+            "mars_rover",
+            "--commands",
+            "LMLMLMLMM",
+            "--position",
+            "1 2 N",
+            "--grid",
+            "5 5",
+        ],
+        capture_output=True,
+        text=True,
+    )
+
+    # THEN it prints the final position and exits with 0
+    assert result.stdout.strip() == "Final position: 1 3 N"
+    assert result.returncode == 0

@@ -25,18 +25,24 @@ The Mars Rover kata simulates a rover moving across a bounded rectangular grid i
 
 ## Running the CLI
 
-    python -m mars_rover.cli --commands "LMLMLMLMM" --position "1 2 N" --grid "5 5"
+    python -m mars_rover --commands "LMLMLMLMM" --position "1 2 N" --grid "5 5"
 
 Expected output on success (`exit code 0`):
 
     Final position: 1 3 N
 
-Invalid commands, boundary violations, or obstacle hits write diagnostics to `stderr` and exit with code `1`.
+Invalid commands, boundary violations, or obstacle hits write diagnostics to `stderr` and exit with code `1`; usage errors (for example a missing argument) exit with code `2`.
 
 ## Docker
 
     docker build -t kata-tests .
     docker run --rm kata-tests
+
+The default `docker run` executes the test suite. To run the rover itself:
+
+    docker run --rm kata-tests python -m mars_rover --commands "LMLMLMLMM" --position "1 2 N" --grid "5 5"
+
+Expected output: `Final position: 1 3 N`
 
 ## Building Sphinx Documentation Locally
 
